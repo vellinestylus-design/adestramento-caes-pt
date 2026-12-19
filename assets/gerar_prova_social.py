@@ -361,8 +361,9 @@ def make_print(fn, name, initials, av_color, msgs, top_time, battery, network, c
     im.save(os.path.join(OUT, fn))
     # versao recortada: apenas o bloco de mensagens (sem status, cabecalho, input nem nav)
     sy = 1568 / 1600.0
-    c_bot = int(min(1568, (y + 22) * sy))
-    c_top = c_bot - 780
+    # apenas as mensagens: sem status/cabecalho, sem chip de data e sem espaco vazio acima
+    c_top = int(max(0, (start_y - 10) * sy))
+    c_bot = int(min(1568, (y + 10) * sy))
     crop_fn = fn.replace('.png', '-crop.png')
     im.crop((0, c_top, 706, c_bot)).save(os.path.join(OUT, crop_fn))
     print('ok', fn, '| crop', c_bot - c_top)
