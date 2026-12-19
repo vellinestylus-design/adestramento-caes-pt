@@ -221,12 +221,12 @@ def draw_call(d, msg, y, tail):
     d.rounded_rectangle([x0, y, x1, y + h], radius=20, fill=bg)
     if tail:
         draw_tail(d, x0, y, x1, y + h, msg['dir'], 20, bg)
-    # icone: telefone classico (handset) + seta para nordeste, branco puro, sem circulo de fundo
-    # tamanho reduzido proporcional ao icone nativo de ligacao do WhatsApp
+    # icone: bolinha escura preenchida com telefone + seta brancos centralizados
+    d.ellipse([x0 + 22, y + 27, x0 + 68, y + 73], fill=(32, 32, 32))
     ficon = ImageFont.truetype(F_MAT, 34)
     d.text((x0 + 28, y + 32), '\ue0b0', font=ficon, fill=(255, 255, 255))
-    d.line([(x0 + 44, y + 50), (x0 + 56, y + 39)], fill=(255, 255, 255), width=4)
-    d.polygon([(x0 + 62, y + 35), (x0 + 49, y + 38), (x0 + 58, y + 47)], fill=(255, 255, 255))
+    d.line([(x0 + 44, y + 50), (x0 + 55, y + 40)], fill=(255, 255, 255), width=4)
+    d.polygon([(x0 + 61, y + 36), (x0 + 48, y + 39), (x0 + 57, y + 48)], fill=(255, 255, 255))
     d.text((x0 + 98, y + 20), msg.get('title', 'Ligação de voz'), font=font(26, 'Medium'), fill=COL['text'])
     d.text((x0 + 98, y + 52), msg.get('sub', 'Atendida'), font=font(24, 'Regular'), fill=subcol)
     tf = font(20, 'Regular')
@@ -245,8 +245,8 @@ def draw_audio(d, msg, y, tail):
     d.rounded_rectangle([x0, y, x1, y + h], radius=20, fill=bg)
     if tail:
         draw_tail(d, x0, y, x1, y + h, msg['dir'], 20, bg)
-    px, py = x0 + 28, y + 38
-    d.polygon([(px, py), (px, py + 46), (px + 38, py + 23)], fill=(214, 220, 222))
+    px = x0 + 28
+    d.polygon([(px, y + 45), (px, y + 79), (px + 28, y + 62)], fill=(214, 220, 222))
     dx = x0 + 94; dy = y + 62
     d.ellipse([dx - 10, dy - 10, dx + 10, dy + 10], fill=COL['blue'])
     import random
