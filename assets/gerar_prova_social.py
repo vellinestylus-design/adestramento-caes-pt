@@ -149,16 +149,6 @@ def draw_header(d, name, initials, av_color):
 
 def draw_wallpaper(d):
     d.rectangle([0, 160, W, 1420], fill=COL['bg'])
-    for gy in range(190, 1400, 100):
-        for gx in range(34, W, 118):
-            off = 58 if ((gy // 100) % 2) else 0
-            x = gx + off
-            if x > W - 40:
-                continue
-            d.ellipse([x, gy, x + 22, gy + 22], outline=COL['doodle'], width=2)
-            d.arc([x + 34, gy + 8, x + 76, gy + 50], 200, 340, fill=COL['doodle'], width=2)
-            d.line([(x + 6, gy + 50), (x + 28, gy + 62)], fill=COL['doodle'], width=2)
-            d.arc([x + 72, gy + 44, x + 102, gy + 74], 20, 200, fill=COL['doodle'], width=2)
 
 def bubble_metrics(d, msg):
     f = font(30, 'Regular'); fe = ImageFont.truetype(F_EMO, 30)
