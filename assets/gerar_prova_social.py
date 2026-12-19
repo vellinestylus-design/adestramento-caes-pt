@@ -257,10 +257,16 @@ def draw_audio(d, msg, y, tail):
         bx = wx + i * 7
         d.rounded_rectangle([bx, dy - bh // 2, bx + 3, dy + bh // 2], radius=2, fill=COL['wave'])
     ax, ay = x1 - 18 - 80, y + 22
-    d.ellipse([ax, ay, ax + 80, ay + 80], fill=msg.get('avatar', (169, 79, 44)))
-    fi = font(28, 'Medium')
-    tw = d.textlength(msg.get('initials', ''), font=fi)
-    d.text((ax + 40 - tw / 2, ay + 21), msg.get('initials', ''), font=fi, fill=COL['white'])
+    if msg.get('photo'):
+        ph = Image.open(msg['photo']).convert('RGB').resize((80, 80), Image.LANCZOS)
+        mask = Image.new('L', (80, 80), 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, 79, 79], fill=255)
+        d._image.paste(ph, (ax, ay), mask)
+    else:
+        d.ellipse([ax, ay, ax + 80, ay + 80], fill=msg.get('avatar', (169, 79, 44)))
+        fi = font(28, 'Medium')
+        tw = d.textlength(msg.get('initials', ''), font=fi)
+        d.text((ax + 40 - tw / 2, ay + 21), msg.get('initials', ''), font=fi, fill=COL['white'])
     bx, by = ax + 2, ay + 58
     d.ellipse([bx - 4, by - 4, bx + 36, by + 36], fill=COL['blue'])
     d.rounded_rectangle([bx + 10, by + 6, bx + 18, by + 22], radius=4, fill=COL['white'])
@@ -363,7 +369,7 @@ CONVERSAS = [
         dict(dir='out', text='A sério? Em 3 dias?', time='14:22'),
         dict(dir='in', text='Juro. Fiz o passo 2 do plano e ela já anda ao meu lado. Eu que já tinha comprado 60 € em brinquedos que ela ignorava', time='14:22'),
         dict(dir='in', text='14,90 € foi o melhor dinheiro que gastei nela. Obrigada!', time='14:23'),
-        dict(kind='audio', dir='in', dur='0:08', time='14:24', initials='MS', avatar=(196, 98, 58), seed=3),
+        dict(kind='audio', dir='in', dur='0:08', time='14:24', initials='MS', avatar=(196, 98, 58), photo='assets/imagens/depoimentos/avatares/avatar-ms.png', seed=3),
     ], '14:32', 82, 'wifi', 'Hoje'),
     # 02
     ('pet-02.png', 'Rui P.', 'RP', (95, 110, 79), [
@@ -394,13 +400,13 @@ CONVERSAS = [
         dict(dir='out', text='E serviu?', time='12:08'),
         dict(dir='in', text='Em 2 semanas já faz 4 comandos. Sem gritos, sem puxões. O cão é que manda agora? Era 😂', time='12:09'),
         dict(dir='in', text='Melhor compra da minha vida. E custou 14,90 €', time='12:10'),
-        dict(kind='audio', dir='in', dur='0:12', time='12:11', initials='TF', avatar=(31, 51, 38), seed=11),
+        dict(kind='audio', dir='in', dur='0:12', time='12:11', initials='TF', avatar=(31, 51, 38), photo='assets/imagens/depoimentos/avatares/avatar-tf.png', seed=11),
     ], '12:18', 28, '5G', 'Hoje'),
     # 06
     ('pet-06.png', 'Cátia R.', 'CR', (196, 98, 58), [
         dict(dir='in', text='Comprei na sexta à noite. Domingo já estava a treinar a Mel com o plano', time='18:14'),
         dict(dir='out', text='E resultados?', time='18:15'),
-        dict(kind='audio', dir='in', dur='0:14', time='18:15', initials='CR', avatar=(196, 98, 58), seed=5),
+        dict(kind='audio', dir='in', dur='0:14', time='18:15', initials='CR', avatar=(196, 98, 58), photo='assets/imagens/depoimentos/avatares/avatar-cr.png', seed=5),
         dict(dir='in', text='A minha vizinha perguntou-me se eu tinha ido para um curso de treinador 😂', time='18:16'),
         dict(dir='in', text='Disse-lhe que era uma aplicação de 14,90 €. Pediu-me o link na hora', time='18:16'),
     ], '21:05', 73, '4G', 'Ontem'),
@@ -437,7 +443,7 @@ CONVERSAS = [
         dict(dir='in', text='Eu tinha vergonha de passear com o Bolinha. Ele puxava como um trator', time='21:12'),
         dict(dir='out', text='Isso sou eu com o meu', time='21:13'),
         dict(dir='in', text='Trela frouxa em 6 dias. O passeio passou a ser a melhor parte do dia', time='21:13'),
-        dict(kind='audio', dir='in', dur='0:09', time='21:14', initials='MA', avatar=(196, 98, 58), seed=9),
+        dict(kind='audio', dir='in', dur='0:09', time='21:14', initials='MA', avatar=(196, 98, 58), photo='assets/imagens/depoimentos/avatares/avatar-ma.png', seed=9),
     ], '21:38', 69, '4G', '16/12/2026'),
     # 12
     ('pet-12.png', 'Rita L.', 'RL', (169, 79, 44), [
