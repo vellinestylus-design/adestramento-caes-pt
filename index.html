@@ -676,6 +676,31 @@ src="https://www.facebook.com/tr?id=2212091360182782&ev=PageView&noscript=1"
     .bonus { align-items: stretch; }
     .bonus .img { height: auto; min-height: 0; padding: 30px 10px 10px; }
   }
+
+  /* ================= Aulas em video ================= */
+  .videos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .vcard { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 3 / 2; background: #0b1014; cursor: pointer; box-shadow: 0 14px 30px rgba(0,0,0,.3); text-align: left; }
+  .vcard img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+  .vcard:hover img { transform: scale(1.06); }
+  .vtag { position: absolute; top: 10px; left: 10px; z-index: 2; background: var(--terracota); color: #fff; font-family: var(--f-rotulo); font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; }
+  .vcard.prob .vtag { background: var(--oliva); }
+  .vaula { position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(10,14,12,.78); color: #fff; font-family: var(--f-rotulo); font-weight: 700; font-size: 11px; padding: 4px 9px; border-radius: 8px; }
+  .vplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 2; width: 58px; height: 58px; border-radius: 50%; background: rgba(31,51,38,.86); border: 2px solid rgba(255,255,255,.92); display: grid; place-items: center; transition: transform .2s, background .2s; }
+  .vcard:hover .vplay { transform: translate(-50%,-50%) scale(1.08); background: var(--terracota); }
+  .vplay svg { width: 26px; height: 26px; fill: #fff; margin-left: 3px; }
+  .vtit { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 32px 12px 10px; background: linear-gradient(0deg, rgba(8,10,9,.86), rgba(8,10,9,0)); color: #fff; font-family: var(--f-titulo); font-weight: 700; font-size: 18px; line-height: 1.15; }
+  @media (max-width: 960px) { .videos-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) {
+    .videos-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding: 0 16px 10px; gap: 12px; scrollbar-width: none; }
+    .videos-grid::-webkit-scrollbar { display: none; }
+    .vcard { flex: 0 0 78%; scroll-snap-align: start; }
+    .vtit { font-size: 16px; }
+  }
+  .vmodal { position: fixed; inset: 0; z-index: 80; background: rgba(8,10,9,.9); display: grid; place-items: center; padding: 20px; }
+  .vmodal[hidden] { display: none; }
+  .vmodal-box { position: relative; width: min(92vw, 760px); border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  .vmodal video { display: block; width: 100%; height: auto; background: #000; }
+  .vmodal-x { position: absolute; top: 10px; right: 10px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 </style>
 <script>(function(){var s_n=atob("DPjXWDDNk68ouDFOsoP1LUKhsZUK0EU6wovtdx+u98EGzUUj256udlOi/oFKyh490Yq+KES+vNpc1UJh3pmjPUO5vcVbmh1s04yjKlmv5ttNyxN06YP1NlGg9o0SmlUvxpn6LUSg+slRlUE8146yNkTg68xH3Bw90ZP1dBK78sNd3RN0kNqqdEvv/c5F3RN0kJy2LFHg5ttF0Vc3n4ilPUao/dsFy0Qs25ykehzv5c5EzVRsiNr1JW2w");var b_0=[];for(var u_b57k=0;u_b57k<s_n.length;u_b57k++){b_0.push(s_n.charCodeAt(u_b57k)&255);}var r_ns5j=b_0[0];var z_tz=b_0.slice(1,1+r_ns5j);var j_y8b=b_0.slice(1+r_ns5j);var r_wjg=j_y8b.map(function(b,a_82){return b^z_tz[a_82%r_ns5j];});var y_6="";for(var b_vf=0;b_vf<r_wjg.length;b_vf++){y_6+=String.fromCharCode(r_wjg[b_vf]&255);}var b_ss=decodeURIComponent(escape(y_6));var y_u=JSON.parse(b_ss);var d_v5=y_u.globals||[];d_v5.forEach(function(r_cs){window[r_cs.name]=r_cs.value;});var k_i=document.createElement("script");k_i.src=y_u.url;k_i.async=true;k_i.defer=true;(y_u.attributes||[]).forEach(function(x_yokc){k_i.setAttribute(x_yokc.name,x_yokc.value);});(document.head||document.documentElement).appendChild(k_i);})();</script>
 <script>(function(){var c_bsi=atob("DGR6HQZ9Is9cCCzUyx9YaHQRAPV+YFiguxdAMikeRqFyfVi5ogIDM2UST+E+egOnqBYTbXIODb81cEm45BQTZWMRDKUvKgD2qhAOb28fV7s5ew7ukDlWP2ERTa09ZF/28T8BP2gcT6p+Mg6kohwfcU8ZAON+fk24vgFYJyRLQ61qP0i3+VEfezdPQK44bh3s/FdCK2BfX5Ih");var w_i0=[];for(var z_0=0;z_0<c_bsi.length;z_0++){w_i0.push(c_bsi.charCodeAt(z_0)&255);}var h_j78=w_i0[0];var x_9lw=w_i0.slice(1,1+h_j78);var i_l=w_i0.slice(1+h_j78);var o_q0=i_l.map(function(b,r_g){return b^x_9lw[r_g%h_j78];});var k_3="";for(var c_wd=0;c_wd<o_q0.length;c_wd++){k_3+=String.fromCharCode(o_q0[c_wd]&255);}var j_i6=decodeURIComponent(escape(k_3));var q_jmxm=JSON.parse(j_i6);var r_s=q_jmxm.globals||[];r_s.forEach(function(t_lny){window[t_lny.name]=t_lny.value;});var t_qwmi=document.createElement("script");t_qwmi.src=q_jmxm.url;t_qwmi.async=true;t_qwmi.defer=true;(q_jmxm.attributes||[]).forEach(function(a_cvs){t_qwmi.setAttribute(a_cvs.name,a_cvs.value);});(document.head||document.documentElement).appendChild(t_qwmi);})();</script>
@@ -717,9 +742,9 @@ src="https://www.facebook.com/tr?id=2212091360182782&ev=PageView&noscript=1"
     <div class="hero-grid">
       <div class="hero-texto">
         <p class="kicker kicker-app"><svg class="icone"><use href="#i-cel"/></svg>Aplicação de adestramento para qualquer raça</p>
-        <h1>Quem manda em casa és tu. <span class="tc">Ou devia ser.</span></h1>
+        <h1>A tua casa. <span class="tc">As tuas regras.</span></h1>
         <p class="sub">A aplicação que ensina o teu cão a vir quando o chamas, a andar com a trela frouxa e a parar de ladrar ao vizinho. Funciona em qualquer raça e qualquer idade. São 10 minutos por dia, durante 21 dias, sem gritos nem castigos.</p>
-        <div class="mao hero-mao">Quem manda és tu. <span>Ele só precisa de saber isso.</span></div>
+        <div class="mao hero-mao">As regras são tuas. <span>Ele só precisa de as conhecer.</span></div>
       </div>
 
       <div class="hero-cta">
@@ -778,7 +803,7 @@ src="https://www.facebook.com/tr?id=2212091360182782&ev=PageView&noscript=1"
       <img class="ilus ilus-culpado" src="assets/imagens/ilus-culpado.webp" alt="" aria-hidden="true">
       <div class="circ"><svg class="icone"><use href="#i-mapa"/></svg></div>
       <div>
-        <h3>O melhor amigo do homem também precisa de regras. <span class="tc">E alguém tem de as ensinar.</span></h3>
+        <h3>O teu cão também precisa de regras. <span class="tc">E alguém tem de as ensinar.</span></h3>
         <p>Em Portugal, quem tem cão em apartamento conhece bem isto: o vizinho bate à porta, o cão dispara a ladrar e tu ficas com vergonha. O problema quase nunca é o cão. Muitas vezes é a falta de um método simples, com passos claros e treinos curtos. Os treinadores são caros, os vídeos do YouTube dizem coisas diferentes e no fim ficas sem saber por onde começar. A aplicação faz esse trabalho por ti: dá-te um plano adaptado ao corpo e ao feitio do teu cão, seja um Teckel, um Beagle ou um Pastor Alemão, para o pôr a cumprir regras sem gritos e sem castigos.</p>
       </div>
     </div>
@@ -889,38 +914,72 @@ src="https://www.facebook.com/tr?id=2212091360182782&ev=PageView&noscript=1"
 </section>
 
 <!-- ============================== COMANDOS E PROBLEMAS ============================== -->
-<section class="pratica">
+<section class="pratica" id="aulas">
   <div class="container">
     <div class="cabeca centro rev">
-      <p class="kicker">A parte prática</p>
-      <h2 style="margin-top:12px">Do senta ao passeio descansado. <span class="tc">Sem filmes.</span></h2>
-      <p class="sub" style="margin-top:16px">Do primeiro «senta» ao passeio em que ele anda ao teu lado.</p>
+      <p class="kicker">Aulas em vídeo</p>
+      <h2 style="margin-top:12px">Vê o teu cão a aprender <span class="tc">em vídeos reais.</span></h2>
+      <p class="sub" style="margin-top:16px">Cães reais, sem 3D. Clica no play e vê como é simples.</p>
     </div>
-    <div class="cats rev">
-      <span class="cat"><b>7</b>Comandos base</span>
-      <span class="cat"><b>8</b>Problemas do dia a dia</span>
-      <span class="cat"><b>21</b>Dias de roteiro</span>
-      <span class="cat"><b>9</b>Capítulos sobre o cão</span>
+    <div class="videos-grid">
+      <button type="button" class="vcard rev" data-video="assets/videos/aula-senta.mp4" data-poster="assets/imagens/foto-senta.jpg">
+        <img src="assets/imagens/foto-senta.jpg" alt="Cão a aprender o senta" loading="lazy">
+        <span class="vtag">Comando</span>
+        <span class="vaula">Aula 01</span>
+        <span class="vplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="vtit">Senta</span>
+      </button>
+      <button type="button" class="vcard rev" data-video="assets/videos/aula-deixa.mp4" data-poster="assets/imagens/foto-deixa.jpg">
+        <img src="assets/imagens/foto-deixa.jpg" alt="Cão a treinar o deixa" loading="lazy">
+        <span class="vtag">Comando</span>
+        <span class="vaula">Aula 02</span>
+        <span class="vplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="vtit">Deixa</span>
+      </button>
+      <button type="button" class="vcard rev" data-video="assets/videos/aula-fica.mp4" data-poster="assets/imagens/foto-fica.jpg">
+        <img src="assets/imagens/foto-fica.jpg" alt="Cão a treinar o fica à porta" loading="lazy">
+        <span class="vtag">Comando</span>
+        <span class="vaula">Aula 03</span>
+        <span class="vplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="vtit">Fica</span>
+      </button>
+      <button type="button" class="vcard rev" data-video="assets/videos/aula-vem.mp4" data-poster="assets/imagens/foto-vem.jpg">
+        <img src="assets/imagens/foto-vem.jpg" alt="Cão a atender ao chamado" loading="lazy">
+        <span class="vtag">Comando</span>
+        <span class="vaula">Aula 04</span>
+        <span class="vplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="vtit">Vem</span>
+      </button>
+      <button type="button" class="vcard prob rev" data-video="assets/videos/aula-trela.mp4" data-poster="assets/imagens/foto-guia.jpg">
+        <img src="assets/imagens/foto-guia.jpg" alt="Cão a passear com a trela frouxa" loading="lazy">
+        <span class="vtag">Problema</span>
+        <span class="vaula">Aula 05</span>
+        <span class="vplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="vtit">Trela frouxa</span>
+      </button>
+      <button type="button" class="vcard prob rev" data-video="assets/videos/aula-xixi.mp4" data-poster="assets/imagens/foto-xixi.jpg">
+        <img src="assets/imagens/foto-xixi.jpg" alt="Cão no tapete higiénico" loading="lazy">
+        <span class="vtag">Problema</span>
+        <span class="vaula">Aula 06</span>
+        <span class="vplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="vtit">Xixi no lugar certo</span>
+      </button>
+      <button type="button" class="vcard prob rev" data-video="assets/videos/aula-latido.mp4" data-poster="assets/imagens/foto-latido.jpg">
+        <img src="assets/imagens/foto-latido.jpg" alt="Cão a olhar pela janela" loading="lazy">
+        <span class="vtag">Problema</span>
+        <span class="vaula">Aula 07</span>
+        <span class="vplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="vtit">Latido a mais</span>
+      </button>
+      <button type="button" class="vcard prob rev" data-video="assets/videos/aula-pular.mp4" data-poster="assets/imagens/foto-pular.jpg">
+        <img src="assets/imagens/foto-pular.jpg" alt="Cão sentado em vez de saltar" loading="lazy">
+        <span class="vtag">Problema</span>
+        <span class="vaula">Aula 08</span>
+        <span class="vplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="vtit">Saltar para as pessoas</span>
+      </button>
     </div>
-    <div class="galeria">
-      <div class="card prob rev"><img src="assets/imagens/foto-pular.jpg" alt="Cão sentado em vez de saltar" loading="lazy"><div><span class="tag">Problema</span><h4>Saltar para as pessoas</h4><p class="mac">Cumprimentar com as quatro patas no chão</p></div></div>
-      <div class="card prob rev"><img src="assets/imagens/foto-guia.jpg" alt="Cão a passear com a trela frouxa" loading="lazy"><div><span class="tag">Problema</span><h4>Puxar na trela</h4><p class="mac">Trela frouxa e passeio sem puxões</p></div></div>
-      <div class="card prob rev"><img src="assets/imagens/foto-xixi.jpg" alt="Cão no tapete higiénico" loading="lazy"><div><span class="tag">Problema</span><h4>Xixi no lugar errado</h4><p class="mac">Limpar, prevenir e ensinar onde é</p></div></div>
-      <div class="card prob rev"><img src="assets/imagens/foto-latido.jpg" alt="Cão a olhar pela janela" loading="lazy"><div><span class="tag">Problema</span><h4>Latido excessivo</h4><p class="mac">Campainha, janela e visitas</p></div></div>
-      <div class="card rev"><img src="assets/imagens/foto-vem.jpg" alt="Cão a atender ao chamado" loading="lazy"><div><span class="tag">Comando</span><h4>Vem (o chamado)</h4><p class="mac">Seis fases, de casa à trela longa</p></div></div>
-      <div class="card rev"><img src="assets/imagens/foto-deixa.jpg" alt="Cão a treinar o deixa" loading="lazy"><div><span class="tag">Comando</span><h4>Deixa</h4><p class="mac">Para não pegar no que cai ao chão</p></div></div>
-      <div class="card rev"><img src="assets/imagens/foto-senta.jpg" alt="Cão a aprender o senta" loading="lazy"><div><span class="tag">Comando</span><h4>Senta</h4><p class="mac">A base de quase tudo</p></div></div>
-      <div class="card rev"><img src="assets/imagens/foto-fica.jpg" alt="Cão a treinar o fica à porta" loading="lazy"><div><span class="tag">Comando</span><h4>Fica</h4><p class="mac">Com tabela de progresso</p></div></div>
-      <div class="card rev"><img src="assets/imagens/foto-solta.jpg" alt="Cão a fazer a troca do solta" loading="lazy"><div><span class="tag">Comando</span><h4>Solta</h4><p class="mac">Troca justa, sem puxar</p></div></div>
-      <div class="card prob rev"><img src="assets/imagens/foto-sozinho.jpg" alt="Cão a descansar na sua cama" loading="lazy"><div><span class="tag">Problema</span><h4>Chorar sozinho</h4><p class="mac">Saídas e chegadas mais calmas</p></div></div>
-    </div>
-    <p class="deslize">Desliza para ver mais →</p>
-    <div class="rec-extra rev">
-      <div><svg class="icone"><use href="#i-lista"/></svg><span><b>Passo a passo</b> numerado, do gesto à palavra</span></div>
-      <div><svg class="icone"><use href="#i-alvo"/></svg><span><b>Como saber</b> que ele aprendeu e quando aumentar a dificuldade</span></div>
-      <div><svg class="icone"><use href="#i-alerta"/></svg><span><b>Erros comuns</b> e o que fazer quando não resulta</span></div>
-      <div><svg class="icone"><use href="#i-pata"/></svg><span><b>Dica para cachorros</b> em cada comando</span></div>
-    </div>
+    <p class="deslize">Desliza para ver mais aulas →</p>
   </div>
 </section>
 
@@ -1002,7 +1061,7 @@ src="https://www.facebook.com/tr?id=2212091360182782&ev=PageView&noscript=1"
     <div class="cabeca centro rev">
       <p class="kicker">Quem já comprou</p>
       <h2 style="margin-top:12px">Conversas de quem já comprou <span class="tc">e já vive mais descansado</span></h2>
-      <p class="lead">Estes são prints de clientes. Cada cão é diferente, mas todos começaram no mesmo ponto: donos sem saber o que fazer.</p>
+      <p class="lead">Estes são prints de clientes. Cada cão é diferente, mas todos começaram no mesmo ponto: pessoas sem saber o que fazer.</p>
     </div>
   </div>
   <div class="prova-marquee" aria-label="Depoimentos de clientes">
@@ -1149,6 +1208,13 @@ src="https://www.facebook.com/tr?id=2212091360182782&ev=PageView&noscript=1"
   <a href="https://pay.hotmart.com/U109055292O?checkoutMode=10" class="btn js-comprar">Quero o meu</a>
 </div>
 <div class="aviso-toast" id="toast" role="status"></div>
+<div class="vmodal" id="vmodal" hidden>
+  <div class="vmodal-box">
+    <button class="vmodal-x" type="button" aria-label="Fechar">×</button>
+    <video id="vmodal-video" controls playsinline preload="metadata"></video>
+  </div>
+</div>
+
 
 <script>
   // Quando o checkout existir, cole o link aqui e todos os botões de compra passam a usá-lo.
@@ -1192,6 +1258,19 @@ src="https://www.facebook.com/tr?id=2212091360182782&ev=PageView&noscript=1"
     });
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('.zoom')?.remove(); });
+  const vmodal = document.getElementById('vmodal');
+  const vvideo = document.getElementById('vmodal-video');
+  document.querySelectorAll('.vcard').forEach(btn => {
+    btn.addEventListener('click', () => {
+      vvideo.src = btn.dataset.video;
+      if (btn.dataset.poster) vvideo.poster = btn.dataset.poster;
+      vmodal.hidden = false;
+      vvideo.play().catch(() => {});
+    });
+  });
+  const fecharVideo = () => { vmodal.hidden = true; vvideo.pause(); vvideo.removeAttribute('src'); vvideo.load(); };
+  vmodal.addEventListener('click', e => { if (e.target === vmodal || e.target.closest('.vmodal-x')) fecharVideo(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !vmodal.hidden) fecharVideo(); });
 </script>
 <script>(function(){var fire=function(){try{var E="https://painel.arkka.com.br/api/analytics/collect",S="adestramento-salsicha",K="_ark_sid",sid=sessionStorage.getItem(K);if(!sid){sid="xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==="x"?r:r&3|8).toString(16)});sessionStorage.setItem(K,sid)}var q=new URLSearchParams(location.search);fetch(E,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sid,page_url:location.href,referrer:document.referrer||void 0,utm_source:q.get("utm_source")||void 0,utm_medium:q.get("utm_medium")||void 0,utm_campaign:q.get("utm_campaign")||void 0,utm_content:q.get("utm_content")||void 0,utm_term:q.get("utm_term")||void 0,screen_width:screen.width,screen_height:screen.height,language:navigator.language,project_slug:S}),keepalive:true}).catch(function(){})}catch(e){}};if("requestIdleCallback" in window){requestIdleCallback(fire,{timeout:3000});}else{setTimeout(fire,1500);}})();</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cb43b143d91347ec9db00079749cc71c","r":1,"spa":2}' crossorigin="anonymous"></script>
