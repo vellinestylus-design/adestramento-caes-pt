@@ -21,6 +21,7 @@ os.makedirs(OUT, exist_ok=True)
 W, H = 720, 1600
 F_ROB = r'assets/fonts/Roboto.ttf'
 F_EMO = r'C:\Windows\Fonts\seguiemj.ttf'
+F_MAT = r'assets/fonts/MaterialIcons.ttf'
 
 COL = {
     'bg': (11, 16, 20),
@@ -220,15 +221,11 @@ def draw_call(d, msg, y, tail):
     d.rounded_rectangle([x0, y, x1, y + h], radius=20, fill=bg)
     if tail:
         draw_tail(d, x0, y, x1, y + h, msg['dir'], 20, bg)
-    cx, cy = x0 + 18, y + 21
-    d.ellipse([cx, cy, cx + 64, cy + 64], fill=COL['card_icon'])
-    mx, my = cx + 32, cy + 14
-    d.rounded_rectangle([mx - 12, my, mx - 4, my + 26], radius=4, fill=COL['text'])
-    d.rounded_rectangle([mx + 4, my, mx + 12, my + 26], radius=4, fill=COL['text'])
-    d.arc([mx - 12, my + 12, mx + 12, my + 36], 0, 180, fill=COL['text'], width=5)
-    ax, ay = cx + 44, cy + 40
-    d.line([(ax - 8, ay + 4), (ax + 4, ay - 8)], fill=COL['text'], width=3)
-    d.polygon([(ax + 5, ay - 9), (ax + 6, ay), (ax - 2, ay - 2)], fill=COL['text'])
+    # icone: telefone classico (handset) + seta para nordeste, branco puro, sem circulo de fundo
+    ficon = ImageFont.truetype(F_MAT, 54)
+    d.text((x0 + 16, y + 20), '\ue0b0', font=ficon, fill=(255, 255, 255))
+    d.line([(x0 + 44, y + 50), (x0 + 62, y + 32)], fill=(255, 255, 255), width=6)
+    d.polygon([(x0 + 68, y + 26), (x0 + 50, y + 30), (x0 + 64, y + 44)], fill=(255, 255, 255))
     d.text((x0 + 98, y + 20), msg.get('title', 'Ligação de voz'), font=font(26, 'Medium'), fill=COL['text'])
     d.text((x0 + 98, y + 52), msg.get('sub', 'Atendida'), font=font(24, 'Regular'), fill=subcol)
     tf = font(20, 'Regular')
