@@ -222,10 +222,11 @@ def draw_call(d, msg, y, tail):
     if tail:
         draw_tail(d, x0, y, x1, y + h, msg['dir'], 20, bg)
     # icone: telefone classico (handset) + seta para nordeste, branco puro, sem circulo de fundo
-    ficon = ImageFont.truetype(F_MAT, 54)
-    d.text((x0 + 16, y + 20), '\ue0b0', font=ficon, fill=(255, 255, 255))
-    d.line([(x0 + 44, y + 50), (x0 + 62, y + 32)], fill=(255, 255, 255), width=6)
-    d.polygon([(x0 + 68, y + 26), (x0 + 50, y + 30), (x0 + 64, y + 44)], fill=(255, 255, 255))
+    # tamanho reduzido proporcional ao icone nativo de ligacao do WhatsApp
+    ficon = ImageFont.truetype(F_MAT, 34)
+    d.text((x0 + 28, y + 32), '\ue0b0', font=ficon, fill=(255, 255, 255))
+    d.line([(x0 + 44, y + 50), (x0 + 56, y + 39)], fill=(255, 255, 255), width=4)
+    d.polygon([(x0 + 62, y + 35), (x0 + 49, y + 38), (x0 + 58, y + 47)], fill=(255, 255, 255))
     d.text((x0 + 98, y + 20), msg.get('title', 'Ligação de voz'), font=font(26, 'Medium'), fill=COL['text'])
     d.text((x0 + 98, y + 52), msg.get('sub', 'Atendida'), font=font(24, 'Regular'), fill=subcol)
     tf = font(20, 'Regular')
